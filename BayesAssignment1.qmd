@@ -446,9 +446,77 @@ generate_fisherman <- function(grid_size){
 search_size <- 20
 unifs <- runif(search_size^2, min = 0.6, max = 0.9)
 detect_pr <- matrix(unifs, ncol = search_size)
+```
 
-#...
+```{r, warning=FALSE, message=FALSE, echo=FALSE}
 
+set.seed(2026)
+nsims = 10000 #changeable 
+
+#using the template funcs to get our initial beliefs and the actual reality 
+prior = generate_lost(search_size, nsims)
+true_grid = generate_fisherman(search_size) 
+
+true_coords = which(true_grid == 1, arr.ind = TRUE)
+#the true coords in which our fisherman exists in that grid cell needed for bii
+r_true = true_coords[1]
+c_true = true_coords[2]
+
+#our initial states
+theta = prior
+counts = 0 #our hour count 
+found = FALSE
+
+#info needed to be stored to answer bi and bii 
+true_prob = numeric() #for the true cells pr each iteration 
+stored_counts = c(25, 50, 75, 100) # The hours we want to save heatmaps for
+store = data.frame() #stores grid data for our heatmap 
+
+while(!found){
+  
+  counts = counts + 1
+  pr_success = theta * detect_pr #pr of successful detection
+  
+  #the row and col of our cell with highest pr of success 
+  target = which(pr_success == max(pr_success), arr.ind = TRUE)[1,]
+  #retrieve our coords of the current target 
+  r = target[1]
+  c = target[2]
+  
+  if(true_grid[r, c] == 1){ #the fisherman is in this cell 
+    #still need to check if the visibility is clear enough to spot him 
+    if(rbinom(1, 1, prob = detect_pr[r, c]) == 1){
+      
+      found = TRUE
+      break
+    }
+  }
+  
+  #failed search 
+  p_i = detect_pr[r, c] #our searched cells visibility 
+  theta_i_old = theta[r, c] #our prior belief in our searched cell 
+  
+  #the update of unsearched cells 
+  theta = theta / (1 - (p_i * theta_i_old))
+  #the update of the searched cell 
+  theta[r, c] = ((1 - p_i) * theta_i_old) / (1 - (p_i * theta_i_old))
+  
+  #tracking how the true pr, given the true location of the fisherman changes 
+  true_prob = c(true_prob, theta[r_true, c_true])
+  
+  #for our heatmap 
+  if(counts %in% stored_counts) {
+    
+    df = as.data.frame(as.table(theta))
+    colnames(df) = c("X", "Y", "Probability")
+    df$X = as.numeric(as.character(df$X))
+    df$Y = as.numeric(as.character(df$Y))
+    df$Count = paste("Hour", counts)
+    
+    store = rbind(store, df)
+  }
+}
+cat("Fisherman found after:", counts," hours!\n") #remove 
 ```
 
 # Question 3: A Twist on Linear Regression
