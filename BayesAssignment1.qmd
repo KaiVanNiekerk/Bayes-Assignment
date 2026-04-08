@@ -51,29 +51,29 @@ $$
 From the prior $\beta \mid \sigma^2 \sim N_{k+1}(\tilde{\beta}, \sigma^2 M)$, the covariance matrix is $\sigma^2 M$ and so the precision matrix is $\frac{1}{\sigma^2}M^{-1}$, giving the prior density:
 
 $$
-p(\beta \mid \sigma^2) \propto (\sigma^2)^{-(k+1)/2} \exp\left\{-\frac{1}{2\sigma^2}(\beta - \tilde{\beta})^T M^{-1} (\beta - \tilde{\beta})\right\}
+\pi(\beta \mid \sigma^2) \propto (\sigma^2)^{-(k+1)/2} \exp\left\{-\frac{1}{2\sigma^2}(\beta - \tilde{\beta})^T M^{-1} (\beta - \tilde{\beta})\right\}
 $$
 
 From the prior $\sigma^2 \sim IG(a, b)$, the prior density is:
 
 $$
-p(\sigma^2) \propto (\sigma^2)^{-(a+1)} \exp\left\{-\frac{b}{\sigma^2}\right\}
+\pi(\sigma^2) \propto (\sigma^2)^{-(a+1)} \exp\left\{-\frac{b}{\sigma^2}\right\}
 $$
 
 By Bayes' theorem, the joint posterior is proportional to the product of the likelihood and both priors:
 
 $$
-p(\beta, \sigma^2 \mid y, X) \propto L(\beta, \sigma^2 \mid y, X) \times p(\beta \mid \sigma^2) \times p(\sigma^2)
+\pi(\beta, \sigma^2 \mid y, X) \propto L(\beta, \sigma^2 \mid y, X) \times \pi(\beta \mid \sigma^2) \times \pi(\sigma^2)
 $$
 
 Multiplying all three pieces together and collecting powers of $\sigma^2$:
 
 $$
-p(\beta, \sigma^2 \mid y, X) \propto (\sigma^2)^{-\left(\frac{n+k+1}{2} + a + 1\right)}
+\pi(\beta, \sigma^2 \mid y, X) \propto (\sigma^2)^{-\left(\frac{n+k+1}{2} + a + 1\right)}
 \exp\left\{-\frac{1}{2\sigma^2}\left[(y - X\beta)^T(y-X\beta) + (\beta - \tilde{\beta})^T M^{-1}(\beta - \tilde{\beta}) + 2b\right]\right\}
 $$
 
-Expanding the terms inside the exponent:
+Expanding the two terms inside the exponent separately:
 
 $$
 (y - X\beta)^T(y - X\beta) = y^Ty - 2\beta^TX^Ty + \beta^TX^TX\beta
@@ -86,14 +86,14 @@ $$
 and grouping into $\beta$-dependent and $\beta$-free terms, the exponent becomes:
 
 $$
-\underbrace{\beta^T(X^TX + M^{-1})\beta - 2\beta^T(X^Ty + M^{-1}\tilde{\beta})}_{\text{depends on }\beta}
-+ \underbrace{y^Ty + \tilde{\beta}^TM^{-1}\tilde{\beta} + 2b}_{\text{free of }\beta}
+\beta^T(X^TX + M^{-1})\beta - 2\beta^T(X^Ty + M^{-1}\tilde{\beta})
++ y^Ty + \tilde{\beta}^TM^{-1}\tilde{\beta} + 2b
 $$
 
 so that the joint posterior is:
 
 $$
-p(\beta, \sigma^2 \mid y, X) \propto (\sigma^2)^{-\left(\frac{n+k+1}{2} + a + 1\right)}
+\pi(\beta, \sigma^2 \mid y, X) \propto (\sigma^2)^{-\left(\frac{n+k+1}{2} + a + 1\right)}
 \exp\left\{-\frac{1}{2\sigma^2}\left[\beta^T(X^TX + M^{-1})\beta - 2\beta^T(X^Ty + M^{-1}\tilde{\beta}) + y^Ty + \tilde{\beta}^TM^{-1}\tilde{\beta} + 2b\right]\right\}
 $$
 
@@ -120,7 +120,7 @@ $$
 Having identified the precision matrix and posterior mean by pattern matching, the conditional posterior for $\beta$ is therefore:
 
 $$
-\boxed{\beta \mid \sigma^2, y, X \sim N_{k+1}\!\left(\mu_\beta,\ \sigma^2(M + X^TX)^{-1}\right)}
+\beta \mid \sigma^2, y, X \sim N_{k+1}\!\left(\mu_\beta,\ \sigma^2(M + X^TX)^{-1}\right)
 $$
 
 To obtain the conditional posterior for $\sigma^2$, we use the hint $[\sigma^2 \mid y, X] = \int_\beta [\beta, \sigma^2 \mid y, X]\,d\beta$ and apply the completed square result above to rewrite the $\beta$-dependent part of the joint posterior exponent as:
@@ -133,7 +133,7 @@ $$
 Substituting back and splitting the exponential using $\exp\{A + B\} = \exp\{A\}\cdot\exp\{B\}$:
 
 $$
-p(\beta, \sigma^2 \mid y, X)
+\pi(\beta, \sigma^2 \mid y, X)
 \propto (\sigma^2)^{-\left(\frac{n+k+1}{2} + a + 1\right)}
 \cdot \exp\!\left\{-\frac{1}{2\sigma^2}(\beta - \mu_\beta)^T(M + X^TX)(\beta - \mu_\beta)\right\}
 \cdot \exp\!\left\{-\frac{1}{2\sigma^2}\left(y^Ty + \tilde{\beta}^TM\tilde{\beta} + 2b
@@ -143,13 +143,22 @@ $$
 Only the first exponential depends on $\beta$, so integrating out $\beta$:
 
 $$
-p(\sigma^2 \mid y, X)
+\pi(\sigma^2 \mid y, X)
 \propto (\sigma^2)^{-\left(\frac{n+k+1}{2} + a + 1\right)}
 \cdot \exp\!\left\{-\frac{1}{2\sigma^2}\left(y^Ty + \tilde{\beta}^TM\tilde{\beta} + 2b - \mu_\beta^T(M + X^TX)\mu_\beta\right)\right\}
 \cdot \int_\beta \exp\!\left\{-\frac{1}{2\sigma^2}(\beta - \mu_\beta)^T(M + X^TX)(\beta - \mu_\beta)\right\}d\beta
 $$
 
-The integrand is the kernel of a $N_{k+1}\!\left(\mu_\beta,\,\sigma^2(M + X^TX)^{-1}\right)$ distribution and since any normal density must integrate to 1:
+To evaluate the integral we multiply and divide by the normalising constant of a $N_{k+1}\!\left(\mu_\beta, \sigma^2(M + X^TX)^{-1}\right)$ distribution:
+
+$$
+\int_\beta \exp\!\left\{-\frac{1}{2\sigma^2}(\beta - \mu_\beta)^T(M + X^TX)(\beta - \mu_\beta)\right\}d\beta
+= (2\pi)^{(k+1)/2}\left|\sigma^2(M + X^TX)^{-1}\right|^{1/2}
+\int_\beta \frac{1}{(2\pi)^{(k+1)/2}\left|\sigma^2(M+X^TX)^{-1}\right|^{1/2}} 
+\exp\!\left\{-\frac{1}{2\sigma^2}(\beta-\mu_\beta)^T(M+X^TX)(\beta-\mu_\beta)\right\}d\beta
+$$
+
+Since the integrand is exactly the $N_{k+1}\!\left(\mu_\beta, \sigma^2(M+X^TX)^{-1}\right)$ density the integral evaluates to 1, leaving:
 
 $$
 \int_\beta \exp\!\left\{-\frac{1}{2\sigma^2}(\beta - \mu_\beta)^T(M + X^TX)(\beta - \mu_\beta)\right\}d\beta
@@ -160,10 +169,10 @@ Applying the hint $|aA| = a^k|A|$ to extract the $\sigma^2$ dependence from the 
 
 $$
 \left|\sigma^2(M + X^TX)^{-1}\right|^{1/2}
-= (\sigma^2)^{(k+1)/2} \cdot \underbrace{\left|(M + X^TX)^{-1}\right|^{1/2}}_{\text{constant, absorbed into }\propto}
+= (\sigma^2)^{(k+1)/2} \cdot \left|(M + X^TX)^{-1}\right|^{1/2}
 $$
 
-so the integral contributes a factor of $(\sigma^2)^{(k+1)/2}$. Combining all powers of $\sigma^2$:
+All none $\sigma^2$ terms are absorbed into the proportion so the integral contributes a factor of $(\sigma^2)^{(k+1)/2}$. Combining all powers of $\sigma^2$:
 
 $$
 -\frac{n+k+1}{2} - (a+1) + \frac{k+1}{2}
@@ -178,7 +187,7 @@ p(\sigma^2 \mid y, X)
 \cdot \exp\!\left\{-\frac{1}{2\sigma^2}\left(y^Ty + \tilde{\beta}^TM\tilde{\beta} + 2b - \mu_\beta^T(M + X^TX)\mu_\beta\right)\right\}
 $$
 
-Recognising this as the kernel of an Inverse-Gamma distribution, $(\sigma^2)^{-(\alpha+1)}\exp\{-\gamma/\sigma^2\}$, and matching terms gives $\alpha = a + \frac{n}{2}$ and $\gamma = b + \frac{A_2}{2}$ where:
+Recognizing this as the kernel of an Inverse-Gamma distribution, $(\sigma^2)^{-(\alpha+1)}\exp\{-\gamma/\sigma^2\}$, and matching terms gives $\alpha = a + \frac{n}{2}$ and $\gamma = b + \frac{A_2}{2}$ where:
 
 $$
 A_2 = y^Ty + \tilde{\beta}^TM\tilde{\beta} - \mu_\beta^T(M + X^TX)\mu_\beta
@@ -187,7 +196,7 @@ $$
 Therefore:
 
 $$
-\boxed{\sigma^2 \mid y, X \sim IG\!\left(a + \frac{n}{2},\ b + \frac{A_2}{2}\right)}
+\sigma^2 \mid y, X \sim IG\!\left(a + \frac{n}{2},\ b + \frac{A_2}{2}\right)
 $$
 
 ```{r, warning=FALSE, message=FALSE, echo=FALSE}
@@ -263,6 +272,8 @@ plot(beta[,5], type = "l", xlab = "iteration", ylab = expression(beta[4]), main 
 ```
 
 ## ii)
+
+### i)
 
 ```{r}
 plot(density(beta[,1]),
