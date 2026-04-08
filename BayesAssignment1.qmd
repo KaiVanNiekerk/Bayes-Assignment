@@ -2,6 +2,20 @@
 title: "Bayes Assignment 1"
 ---
 
-```{r}
+# Question 1: Linear Regression with Gibbs Sampling
+
+```{r, warning=FALSE, message=FALSE, echo=FALSE}
+
+```
+
+# Question 2: A Bayesian Search
+
+```{r, warning=FALSE, message=FALSE, echo=FALSE}
+
+```
+
+# Question 3: A Twist on Linear Regression
+
+```{r, warning=FALSE, message=FALSE, echo=FALSE}
 
 ```
