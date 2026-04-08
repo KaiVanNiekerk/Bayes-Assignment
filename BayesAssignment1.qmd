@@ -380,11 +380,13 @@ $$
 P(Z_i = 0 \mid Y_j = 1) = 1
 $$
 
-The denominator $P(Z_i = 0)$ remains the same as calculated above. Substituting these pieces into the formula yields the updating equation for all other cells (equation 3):
+The denominator $P(Z_i = 0)$ remains the same as calculated above. Substituting these pieces into the formula yields the updating equation for all other cells (equation 3:
 
 $$
 \theta_{j,\text{new}} = \frac{\theta_j}{1 - p_i\theta_i}
 $$
+
+## b)
 
 ```{r, warning=FALSE, message=FALSE, echo=FALSE}
 #### Required Functions ####
