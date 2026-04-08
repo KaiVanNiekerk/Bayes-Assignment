@@ -245,7 +245,7 @@ beta = ans$beta
 
 ## c)
 
-### i) 
+### i)
 
 ```{r}
 
@@ -317,6 +317,74 @@ for (j in 1:5) {
 ```
 
 # Question 2: A Bayesian Search
+
+## a)
+
+Given the search grid where $Y_i$ is a binary indicator of the fisherman's true presence in cell $i$, and $Z_i$ is the binary indicator of successful detection, the prior probabilities of occurrence are:
+
+$$
+P(Y_i = 1) = \theta_i \qquad P(Y_i = 0) = 1 - \theta_i
+$$
+
+The conditional probability of detection (the likelihood) given the fisherman is actually in the cell is:
+
+$$
+P(Z_i = 1 \mid Y_i = 1) = p_i \qquad P(Z_i = 0 \mid Y_i = 1) = 1 - p_i
+$$
+
+If the fisherman is not in cell $i$, detection is impossible, making a failed search a certainty:
+
+$$
+P(Z_i = 0 \mid Y_i = 0) = 1
+$$
+
+By Bayes' theorem, the posterior probability of the fisherman being in cell $i$ given a failed search ($Z_i = 0$) is proportional to the likelihood and the prior:
+
+$$
+P(Y_i = 1 \mid Z_i = 0) = \frac{P(Z_i = 0 \mid Y_i = 1)\, P(Y_i = 1)}{P(Z_i = 0)}
+$$
+
+To find the marginal probability of a failed search in the denominator, $P(Z_i = 0)$, we apply the law of total probability over the possible states of $Y_i$:
+
+$$
+P(Z_i = 0) = P(Z_i = 0 \mid Y_i = 1)\,P(Y_i = 1) + P(Z_i = 0 \mid Y_i = 0)\,P(Y_i = 0)
+$$
+
+Substituting the known prior and likelihood terms into this expansion:
+
+$$
+P(Z_i = 0) = (1 - p_i)\,\theta_i + (1)(1 - \theta_i)
+$$
+
+Expanding and collecting the $\theta_i$ terms to simplify the denominator:
+
+$$
+P(Z_i = 0) = \theta_i - p_i\theta_i + 1 - \theta_i = 1 - p_i\theta_i
+$$
+
+Substituting the numerator terms and the simplified denominator back into Bayes' theorem gives the updating equation for the searched cell (equation 2):
+
+$$
+\theta_{i,\text{new}} = \frac{(1 - p_i)\,\theta_i}{1 - p_i\theta_i}
+$$
+
+To obtain the conditional posterior for any unsearched cell $j$ (where $j \neq i$), we apply Bayes' theorem again using the same failed search evidence from cell $i$:
+
+$$
+P(Y_j = 1 \mid Z_i = 0) = \frac{P(Z_i = 0 \mid Y_j = 1)\, P(Y_j = 1)}{P(Z_i = 0)}
+$$
+
+The prior for this cell is simply $P(Y_j = 1) = \theta_j$. For the likelihood term, we assume the fisherman can only exist in one cell at a time. Therefore, if the fisherman is located in cell $j$, he cannot be in cell $i$, meaning a search in cell $i$ will fail with absolute certainty:
+
+$$
+P(Z_i = 0 \mid Y_j = 1) = 1
+$$
+
+The denominator $P(Z_i = 0)$ remains the same as calculated above. Substituting these pieces into the formula yields the updating equation for all other cells (equation 3):
+
+$$
+\theta_{j,\text{new}} = \frac{\theta_j}{1 - p_i\theta_i}
+$$
 
 ```{r, warning=FALSE, message=FALSE, echo=FALSE}
 #### Required Functions ####
