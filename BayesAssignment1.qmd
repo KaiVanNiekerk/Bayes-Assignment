@@ -2,6 +2,41 @@
 title: "Bayes Assignment 1"
 ---
 
+```{r, warning=FALSE, message=FALSE, echo=FALSE}
+
+#Packages required
+if (!require(MASS)) install.packages("MASS")
+library(MASS)
+
+#Load the Auto MPG dataset
+#This dataset uses white space as a separator, so read.table is used here
+url <- "https://archive.ics.uci.edu/ml/machine-learning-databases/auto-mpg/auto-mpg.data"
+
+auto <- read.table(
+  url,
+  header = FALSE,
+  na.strings = "?",
+  col.names = c("mpg", "cylinders", "displacement", "horsepower", 
+                "weight", "acceleration", "model_year", "origin", "car_name")
+)
+
+#Remove rows with missing values
+auto <- na.omit(auto)
+
+#Define response variable matrix
+Y <- matrix(auto$mpg, ncol = 1)
+
+#Select predictors and scale them
+Xpreds <- auto[, c("displacement", "horsepower", "weight", "acceleration")]
+X <- as.matrix(cbind(1, scale(Xpreds)))
+
+#Get number of observations
+n <- nrow(X)
+
+#Preview the first few rows of X
+head(X)
+```
+
 # Question 1: Linear Regression with Gibbs Sampling
 
 ```{r, warning=FALSE, message=FALSE, echo=FALSE}
