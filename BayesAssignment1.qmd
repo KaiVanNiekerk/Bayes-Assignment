@@ -112,4 +112,17 @@ detect_pr <- matrix(unifs, ncol = search_size)
 
 ```{r, warning=FALSE, message=FALSE, echo=FALSE}
 
+# Use the same Auto MPG data from Q1
+# Y, X, X.c, n, k should already be in your environment from Q1.
+# If not, re-run the Q1 preamble code.
+
+# Contaminate the data with outliers
+set.seed(12)
+n1 <- 350                      # Number of 'standard' observations
+n2 <- n - n1                   # Number of outliers
+outlier.idx <- (n1 + 1):n      # Index set I2
+
+# Inflate the response for the outlier observations
+Y.contaminated <- Y
+Y.contaminated[outlier.idx] <- Y[outlier.idx] + rnorm(n2, mean = 0, sd = 15)
 ```
