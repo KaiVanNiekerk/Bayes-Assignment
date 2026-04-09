@@ -66,7 +66,7 @@ $$
 \pi(\beta, \sigma^2 \mid y, X) \propto L(\beta, \sigma^2 \mid y, X) \times \pi(\beta \mid \sigma^2) \times \pi(\sigma^2)
 $$
 
-Multiplying all three pieces together and collecting powers of $\sigma^2$:
+Multiplying all three pieces together and collecting powers of $\sigma^2$ and grouping the exps:
 
 $$
 \pi(\beta, \sigma^2 \mid y, X) \propto (\sigma^2)^{-\left(\frac{n+k+1}{2} + a + 1\right)}
@@ -100,18 +100,27 @@ $$
 To obtain the conditional posterior for $\beta$, we treat $\sigma^2$ as fixed and drop all $\beta$-free terms:
 
 $$
-p(\beta \mid \sigma^2, y, X)
+\pi(\beta \mid \sigma^2, y, X)
 \propto \exp\left\{-\frac{1}{2\sigma^2}\left[\beta^T(X^TX + M^{-1})\beta - 2\beta^T(X^Ty + M^{-1}\tilde{\beta})\right]\right\}
 $$
 
-We recognise this as the kernel of a multivariate normal by pattern matching to the form $(\beta - \mu_\beta)^T \Sigma^{-1} (\beta - \mu_\beta)$. Matching the quadratic term $\beta^T(\cdot)\beta$ identifies the precision matrix $\Sigma^{-1} = X^TX + M^{-1}$, and matching the linear term $-2\beta^T(\cdot)$ uses the fact that in a multivariate normal kernel this term must equal $\frac{1}{\sigma^2}\Sigma^{-1}\mu_\beta$, giving:
+We recognise this as the kernel of a multivariate normal by pattern matching to the form $-\frac{1}{2}(\beta - \mu_\beta)^T \Sigma^{-1} (\beta - \mu_\beta)$. Comparing the $-\frac{1}{2\sigma^2}$ outside the bracket in our posterior against the $-\frac{1}{2}$ in the MVN kernel, and matching the quadratic term $\beta^T(\cdot)\beta$ against $\beta^T\Sigma^{-1}\beta$, we identify:
+
+$$
+\Sigma^{-1} = \frac{1}{\sigma^2}(X^TX + M^{-1}) \implies \Sigma = \sigma^2(X^TX + M^{-1})^{-1}
+$$
+
+Matching the linear term $-2\beta^T(\cdot)$ uses the fact that in a multivariate normal kernel this term must equal $\frac{1}{\sigma^2}\Sigma^{-1}\mu_\beta$, giving:
 
 $$
 \frac{1}{\sigma^2}(X^TX + M^{-1})\mu_\beta = \frac{1}{\sigma^2}(X^Ty + M^{-1}\tilde{\beta})
-\implies \mu_\beta = (X^TX + M^{-1})^{-1}(X^Ty + M^{-1}\tilde{\beta})
 $$
 
-Since $\hat{\beta} = (X^TX)^{-1}X^Ty$ implies $X^Ty = X^TX\hat{\beta}$, and noting that $M$ in the assignment parameterisation acts as the precision scaling matrix directly, we arrive at:
+Thus when isolating $\mu_ \beta$: $$
+\mu_\beta = (X^TX + M^{-1})^{-1}(X^Ty + M^{-1}\tilde{\beta})
+$$
+
+Since $\hat{\beta} = (X^TX)^{-1}X^Ty$ implies $X^Ty = X^TX\hat{\beta}$, and from the assignment assumptions we know that $M^{-1} = I^{-1} = I = M$, we arrive at:
 
 $$
 \mu_\beta = \left(M + X^TX\right)^{-1}\!\left(X^TX\hat{\beta} + M\tilde{\beta}\right)
@@ -172,7 +181,17 @@ $$
 = (\sigma^2)^{(k+1)/2} \cdot \left|(M + X^TX)^{-1}\right|^{1/2}
 $$
 
-All none $\sigma^2$ terms are absorbed into the proportion so the integral contributes a factor of $(\sigma^2)^{(k+1)/2}$. Combining all powers of $\sigma^2$:
+All non $\sigma^2$ terms are absorbed into the proportion so the integral contributes a factor of $(\sigma^2)^{(k+1)/2}$. Substituting the result of the integral back into the expression for $\pi(\sigma^2 \mid y, X)$:
+
+$$
+\pi(\sigma^2 \mid y, X)
+\propto (\sigma^2)^{-\left(\frac{n+k+1}{2} + a + 1\right)}
+\cdot \exp\!\left\{-\frac{1}{2\sigma^2}\left(y^Ty + \tilde{\beta}^TM\tilde{\beta} + 2b 
+- \mu_\beta^T(M + X^TX)\mu_\beta\right)\right\}
+\cdot (\sigma^2)^{(k+1)/2}
+$$
+
+We now combine all powers of $\sigma^2$:
 
 $$
 -\frac{n+k+1}{2} - (a+1) + \frac{k+1}{2}
@@ -182,7 +201,7 @@ $$
 giving:
 
 $$
-p(\sigma^2 \mid y, X)
+\pi(\sigma^2 \mid y, X)
 \propto (\sigma^2)^{-\left(\frac{n}{2} + a + 1\right)}
 \cdot \exp\!\left\{-\frac{1}{2\sigma^2}\left(y^Ty + \tilde{\beta}^TM\tilde{\beta} + 2b - \mu_\beta^T(M + X^TX)\mu_\beta\right)\right\}
 $$
@@ -192,6 +211,8 @@ Recognizing this as the kernel of an Inverse-Gamma distribution, $(\sigma^2)^{-(
 $$
 A_2 = y^Ty + \tilde{\beta}^TM\tilde{\beta} - \mu_\beta^T(M + X^TX)\mu_\beta
 $$
+
+Note that the 2b in the exponent was absorbed into the scale parameter $\gamma$ as $\frac{2b}{2} = b$.
 
 Therefore:
 
@@ -224,7 +245,7 @@ gibbs <- function(Y, X, samples){
     b_hat = solve(XtX) %*% XtY
     M_XtX = M + XtX
     M_XtX_inv = solve(M_XtX)
-    mu_b = M_XtX_inv %*% (XtX %*% b_hat + M %*% b_tilde)
+    
     
     YtY = t(Y) %*% Y
     A2 = YtY + t(b_tilde) %*% M %*% 
@@ -276,54 +297,92 @@ plot(beta[,5], type = "l", xlab = "iteration", ylab = expression(beta[4]), main 
 ### i)
 
 ```{r}
-plot(density(beta[,1]),
-     main = "Posterior Density: Intercept",
-     xlab = expression(beta[0]),
-     ylab = "Density")
+coef_names = c("Intercept", "Displacement", "Horsepower", "Weight", "Acceleration")
 
-coef_names <- c("Intercept", "Displacement", "Horsepower", "Weight", "Acceleration")
+# Dimensions
+n = nrow(X)
+k = ncol(X) - 1
+
 # Compute OLS estimates for comparison
-beta_ols <- solve(t(X) %*% X) %*% t(X) %*% Y
+beta_ols = solve(t(X) %*% X) %*% t(X) %*% Y
+
+# Compute Confidence Intervals
+sigma_ols = sum((Y - X %*% beta_ols)^2) / (n - k - 1)
+var_ols = sigma_ols * solve(t(X)%*%X)
+se_ols = sqrt(diag(var_ols))
+t_crit = qt(0.975, df = n - k - 1)
+
+conf_u = as.vector(beta_ols + t_crit * se_ols)
+conf_l = as.vector(beta_ols - t_crit * se_ols)
 
 # Compute posterior means
 beta_post_mean <- colMeans(beta)
 
+# Compute credibility intervals
+cred_u = apply(beta, 2, quantile, probs = 0.975)
+cred_l = apply(beta, 2, quantile, probs = 0.025)
+
 # Density plots
 par(mfrow = c(3, 2), mar = c(3,3,3,1))
-for (j in 1:5) {
+for (i in 1:5) {
   
-  d <- density(beta[, j])
+  d = density(beta[, i])
   
   plot(d,
-       main = paste("Posterior Density:", coef_names[j]),
+       main = paste("Posterior Density:", coef_names[i]),
        xlab = expression(beta),
        ylab = "Density",
        col  = "steelblue",
-       lwd  = 2)
+       lwd  = 2
+       #xlim = c(beta_post_mean[i] - 0.05, beta_post_mean[i] + 0.05)
+       )
   
   # Shade under the curve
   polygon(d, col = adjustcolor("steelblue", alpha.f = 0.2), border = NA)
   
   # Posterior mean
-  abline(v = beta_post_mean[j],
+  abline(v = beta_post_mean[i],
          col = "darkblue",
          lwd = 2,
          lty = 1)
   
   # OLS estimate
-  abline(v = beta_ols[j],
+  abline(v = beta_ols[i],
          col = "red",
          lwd = 2,
          lty = 2)
   
+  # 95% Credibility interval lines
+  abline(v = cred_u[i], col = "forestgreen", lwd = 1.5, lty = 2)
+  abline(v = cred_l[i], col = "forestgreen", lwd = 1.5, lty = 2)
+
+  # 95% Frequentist CI lines
+  abline(v = conf_u[i], col = "firebrick", lwd = 1.5, lty = 2)
+  abline(v = conf_l[i], col = "firebrick", lwd = 1.5, lty = 2)
+    
   # Legend
-  legend("topright",
-         legend = c("Posterior Mean", "OLS Estimate"),
-         col    = c("darkblue", "red"),
-         lty    = c(1, 2),
-         lwd    = 2,
-         cex    = 0.8)
+  # legend("topright",
+  #        legend = c("Posterior Mean", "OLS Estimate"),
+  #        col    = c("darkblue", "red"),
+  #        lty    = c(1, 2),
+  #        lwd    = 2,
+  #        cex    = 0.8)
 }
+
+par(mar = c(0, 0, 0, 0))
+plot.new()
+legend("center",
+       legend = c("Posterior Mean", "OLS Estimate", "95% Cred. CI", "95% Freq. CI"),
+       col    = c("darkblue", "red", "forestgreen", "firebrick"),
+       lty    = c(1, 2, 2, 2),
+       lwd    = 2,
+       cex    = 0.9,
+       bty    = "n")
+
+# print(conf_l)
+# print(conf_u)
+# print(cred_l)
+# print(cred_u)
 
 ```
 
