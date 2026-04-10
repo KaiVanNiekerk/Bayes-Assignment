@@ -849,13 +849,15 @@ Y.contaminated[outlier.idx] <- Y[outlier.idx] + rnorm(n2, mean = 0, sd = 15)
 ```
 
 ```{r}
+library(truncdist)
+# This package is sued to get the truncated version of the gamma dist to ensure that Indicator function for our gamma can be applied
+
 set.seed(2026)
 
 gibbsQ3 <- function(Y, X, samples, n1, burnin){
   # dimensions
   n = nrow(X)
   k = ncol(X) - 1
-  n2 = n - n1
   
   X1 = X[1:n1,]
   X2 = X[n2:n,]
@@ -890,9 +892,30 @@ gibbsQ3 <- function(Y, X, samples, n1, burnin){
     beta = mvrnorm(1, mu = mu, Sigma = sigma)
       
     # Sample t1 | t2, Beta
-    
+    S1 = sum((Y1 - X1 %*% beta)^2)
+    t1 = rtrunc(1, spec = "gamma", a = t2, b = Inf,
+                shape = a + n1/2, rate = b + S1/2)
     
     # Sample t2 | t1, Beta
+    S2 = sum((Y2 - X2 %*% beta)^2)
+    t2 = rtrunc(1, spec = "gamma", a = 0, b = t1,
+                shape = a + n2/2, rate = b + S2/2)
+    
+    # Only store post burnin samples
+    if(i > burnin){
+      idx = i - burnin
+      b_samples[idx,] = beta
+      t1_samples[idx] = t1
+      t2_samples[idx] = t2
+    }
   }
+  
+  return(list(beta = b_samples, tau1 = t1_samples, tau2 = t2_samples))
 }
+
+ans = gibbsQ3(Y.contaminated, X, samples = 50000, n1 = 350, burnin = 5000)
+
+beta_q3  = ans$beta
+tau1_q3  = ans$tau1
+tau2_q3  = ans$tau2
 ```
