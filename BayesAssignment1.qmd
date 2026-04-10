@@ -222,49 +222,107 @@ plot(density(beta[,1]),
      xlab = expression(beta[0]),
      ylab = "Density")
 
-coef_names <- c("Intercept", "Displacement", "Horsepower", "Weight", "Acceleration")
+coef_names = c("Intercept", "Displacement", "Horsepower", "Weight", "Acceleration")
 # Compute OLS estimates for comparison
-beta_ols <- solve(t(X) %*% X) %*% t(X) %*% Y
+beta_ols = solve(t(X) %*% X) %*% t(X) %*% Y
+# Confidence Intervals
+sigma_ols = sum((Y - X %*% beta_ols)^2) / (n - ncol(X))
+se_ols = sqrt(diag(sigma_ols * solve(t(X) %*% X)))
+t_crit = qt(0.975, df = n - ncol(X))
+conf_lower = beta_ols - t_crit * se_ols
+conf_upper = beta_ols + t_crit * se_ols
+
+# Credibility Intervals
+cred_lower = apply(beta, 2, quantile, probs = 0.025)
+cred_upper = apply(beta, 2, quantile, probs = 0.975)
 
 # Compute posterior means
-beta_post_mean <- colMeans(beta)
+beta_post_mean = colMeans(beta)
 
 # Density plots
-par(mfrow = c(3, 2), mar = c(3,3,3,1))
+# par(mfrow = c(3, 2), mar = c(3,3,3,1))
+# for (j in 1:5) {
+#   
+#   d = density(beta[, j])
+#   
+#   plot(d,
+#        main = paste("Posterior Density:", coef_names[j]),
+#        xlab = expression(beta),
+#        ylab = "Density",
+#        col  = "steelblue",
+#        lwd  = 2)
+#   
+#   # Shade under the curve
+#   polygon(d, col = adjustcolor("steelblue", alpha.f = 0.2), border = NA)
+#   
+#   # Posterior mean
+#   abline(v = beta_post_mean[j],
+#          col = "darkblue",
+#          lwd = 2,
+#          lty = 1)
+#   
+#   # OLS estimate
+#   abline(v = beta_ols[j],
+#          col = "red",
+#          lwd = 2,
+#          lty = 2)
+#   
+#   # Confidence intervals
+#   abline(v = conf_lower[j], col = "orange", lwd = 1, lty = 3)
+#   abline(v = conf_upper[j], col = "orange", lwd = 1, lty = 3)
+#   
+#   # Credibility intervals
+#   abline(v = cred_lower[j], col = "forestgreen", lwd = 1, lty = 3)
+#   abline(v = cred_upper[j], col = "forestgreen", lwd = 1, lty = 3)
+#   
+#   # Legend
+#   legend("topright",
+#          legend = c("Posterior Mean", "OLS Estimate"),
+#          col    = c("darkblue", "red"),
+#          lty    = c(1, 2),
+#          lwd    = 2,
+#          cex    = 0.8)
+
+layout(matrix(c(1,2,3,4,5,6,7,7), nrow = 4, byrow = TRUE),
+       heights = c(1, 1, 1, 0.2))
+
+par(mar = c(3, 3, 3, 1))
 for (j in 1:5) {
   
-  d <- density(beta[, j])
+  d = density(beta[, j])
+  xlim = range(c(d$x, conf_lower[j], conf_upper[j]))
   
   plot(d,
        main = paste("Posterior Density:", coef_names[j]),
        xlab = expression(beta),
        ylab = "Density",
        col  = "steelblue",
-       lwd  = 2)
+       lwd  = 2,
+       xlim = xlim)
   
-  # Shade under the curve
   polygon(d, col = adjustcolor("steelblue", alpha.f = 0.2), border = NA)
   
-  # Posterior mean
-  abline(v = beta_post_mean[j],
-         col = "darkblue",
-         lwd = 2,
-         lty = 1)
-  
-  # OLS estimate
-  abline(v = beta_ols[j],
-         col = "red",
-         lwd = 2,
-         lty = 2)
-  
-  # Legend
-  legend("topright",
-         legend = c("Posterior Mean", "OLS Estimate"),
-         col    = c("darkblue", "red"),
-         lty    = c(1, 2),
-         lwd    = 2,
-         cex    = 0.8)
+  abline(v = beta_post_mean[j], col = "darkblue",    lwd = 2, lty = 1)
+  abline(v = beta_ols[j],       col = "red",         lwd = 2, lty = 2)
+  abline(v = conf_lower[j],     col = "orange",      lwd = 1, lty = 3)
+  abline(v = conf_upper[j],     col = "orange",      lwd = 1, lty = 3)
+  abline(v = cred_lower[j],     col = "forestgreen", lwd = 1, lty = 3)
+  abline(v = cred_upper[j],     col = "forestgreen", lwd = 1, lty = 3)
 }
+
+# Shared legend in bottom row
+par(mar = c(0, 0, 0, 0))
+plot.new()
+legend("center",
+       legend = c("Posterior Mean", "OLS Estimate",
+                  "95% Confidence Interval", "95% Credibility Interval"),
+       col    = c("darkblue", "red", "orange", "forestgreen"),
+       lty    = c(1, 2, 3, 3),
+       lwd    = 2,
+       horiz  = TRUE,
+       cex    = 0.8,
+       bty    = "n")
+
 
 ```
 
@@ -310,7 +368,7 @@ gibbs <- function(Y, X, samples){
     # Actual sampling
      
     for(i in 1:samples){
-      sigma[i] = 1 / rgamma(posterior_a, posterior_b)
+      sigma[i] = 1 / rgamma(1, posterior_a, posterior_b)
       beta[i,] = mvrnorm(1, mu_b, sigma[i] * M_XtX_inv)
     }
     return(list(sigma = sigma, beta = beta))
@@ -321,18 +379,18 @@ sigma1 = ans$sigma
 beta1 = ans$beta
 
 
-coef_names <- c("Intercept", "Displacement", "Horsepower", "Weight", "Acceleration")
+coef_names = c("Intercept", "Displacement", "Horsepower", "Weight", "Acceleration")
 # Compute OLS estimates for comparison
-beta_ols <- solve(t(X) %*% X) %*% t(X) %*% Y
+beta_ols = solve(t(X) %*% X) %*% t(X) %*% Y
 
 # Compute posterior means
-beta_post_mean <- colMeans(beta1)
+beta_post_mean = colMeans(beta1)
 
 # Density plots
 par(mfrow = c(3, 2), mar = c(3,3,3,1))
 for (j in 1:5) {
   
-  d <- density(beta1[, j])
+  d = density(beta1[, j])
   
   plot(d,
        main = paste("Posterior Density:", coef_names[j]),
