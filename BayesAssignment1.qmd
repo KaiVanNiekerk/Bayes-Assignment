@@ -717,6 +717,118 @@ Comparing the two strategies with respect to the box plots and their summary sta
 
 ### a)
 
+We aim to derive the conditional posteriors $\pi(\beta \mid \tau_1, \tau_2, X, Y)$, $\pi(\tau_1 \mid \beta, \tau_2, X, Y)$, and $\pi(\tau_2 \mid \tau_1, \beta, X, Y)$.
+
+Given the two-group model, the likelihood is $$
+L(\beta, \tau_1, \tau_2 \mid X, Y)
+\propto \tau_1^{n_1/2} \exp\!\left\{-\frac{\tau_1}{2}(y_1 - X_1\beta)^T(y_1 - X_1\beta)\right\}
+\cdot \tau_2^{n_2/2} \exp\!\left\{-\frac{\tau_2}{2}(y_2 - X_2\beta)^T(y_2 - X_2\beta)\right\},
+$$ which we write compactly as $$
+L(\beta, \tau_1, \tau_2 \mid X, Y)
+\propto \tau_1^{n_1/2}\, \tau_2^{n_2/2}
+\exp\!\left\{-\frac{\tau_1}{2} S_1 - \frac{\tau_2}{2} S_2\right\},
+$$ where we define $$
+S_1 = (y_1 - X_1\beta)^T(y_1 - X_1\beta), \qquad
+S_2 = (y_2 - X_2\beta)^T(y_2 - X_2\beta).
+$$
+
+The prior distributions and their kernels are $$
+\begin{align*}
+\beta \sim N(0, T_0) \quad &\Rightarrow \quad p(\beta) \propto \exp\!\left\{-\frac{1}{2}\beta^T T_0^{-1} \beta\right\}, \\
+\tau_1 \sim G(a, b) \quad &\Rightarrow \quad p(\tau_1) \propto \tau_1^{a-1} e^{-b\tau_1}, \\
+\tau_2 \mid \tau_1 \sim G(a, b)\cdot I_{\tau_1 > \tau_2} \quad &\Rightarrow \quad p(\tau_2 \mid \tau_1) \propto \tau_2^{a-1} e^{-b\tau_2} \cdot I_{\tau_1 > \tau_2}.
+\end{align*}
+$$
+
+The joint posterior is proportional to the likelihood times all priors:
+
+$$\begin{align*}
+\pi(\beta, \tau_1, \tau_2 \mid X, Y)
+&\propto \tau_1^{n_1/2}\, \tau_2^{n_2/2}
+   \exp\!\left\{-\frac{\tau_1}{2} S_1 - \frac{\tau_2}{2} S_2\right\}
+   \cdot \tau_1^{a-1} e^{-b\tau_1}
+   \cdot \tau_2^{a-1} e^{-b\tau_2}
+   \cdot e^{-\frac{1}{2}\beta^T T_0^{-1}\beta}
+   \cdot I_{\tau_1 > \tau_2} \\[6pt]
+&\propto \tau_1^{n_1/2 + a - 1}\, \tau_2^{n_2/2 + a - 1} \cdot I_{\tau_1 > \tau_2} \\
+&\quad \cdot \exp\!\left\{
+   -\frac{\tau_1}{2} S_1 - \frac{\tau_2}{2} S_2
+   - b\tau_1 - b\tau_2
+   - \frac{1}{2}\beta^T T_0^{-1}\beta
+\right\}.
+\end{align*}
+$$
+
+Expanding $S_1$ and $S_2$:
+
+$$
+\begin{aligned}
+S_1 &= y_1^T y_1 - 2\beta^T X_1^T y_1 + \beta^T X_1^T X_1 \beta, \\
+S_2 &= y_2^T y_2 - 2\beta^T X_2^T y_2 + \beta^T X_2^T X_2 \beta,
+\end{aligned}
+$$ the full joint posterior becomes $$
+\begin{aligned}
+\pi(\beta, \tau_1, \tau_2 \mid X, Y)
+&\propto \tau_1^{n_1/2 + a - 1}\, \tau_2^{n_2/2 + a - 1} \cdot I_{\tau_1 > \tau_2} \\
+&\quad \cdot \exp\!\Bigg\{
+   -\frac{1}{2}\Big[
+     \tau_1\!\left(y_1^T y_1 - 2\beta^T X_1^T y_1 + \beta^T X_1^T X_1 \beta\right) \\
+&\qquad\qquad\quad + \tau_2\!\left(y_2^T y_2 - 2\beta^T X_2^T y_2 + \beta^T X_2^T X_2 \beta\right) \\
+&\qquad\qquad\quad + 2b\tau_1 + 2b\tau_2 + \beta^T T_0^{-1}\beta
+   \Big]
+\Bigg\}.
+\end{aligned}
+$$
+
+Collecting all terms involving $\beta$ in the exponent and dropping constants with respect to $\beta$, we isolate
+
+$$
+-\frac{1}{2}\left[
+   \beta^T\!\left(\tau_1 X_1^T X_1 + \tau_2 X_2^T X_2 + T_0^{-1}\right)\beta
+   - 2\beta^T\!\left(\tau_1 X_1^T y_1 + \tau_2 X_2^T y_2\right)
+\right].
+$$ We recognise this as the kernel of a multivariate normal by pattern matching to the form $-\frac{1}{2}(\beta - \mu_\beta)^T \Sigma_\beta^{-1} (\beta - \mu_\beta)$. Matching the quadratic term $\beta^T(\cdot)\beta$ against $\beta^T \Sigma_\beta^{-1} \beta$, we identify:
+
+$$
+\Sigma_\beta^{-1} = \tau_1 X_1^T X_1 + \tau_2 X_2^T X_2 + T_0^{-1} \implies 
+\Sigma_\beta = \left(\tau_1 X_1^T X_1 + \tau_2 X_2^T X_2 + T_0^{-1}\right)^{-1}
+$$
+
+Matching the linear term $-2\beta^T(\cdot)$ uses the fact that in a multivariate normal kernel this term must equal $\Sigma_\beta^{-1}\mu_\beta$, giving:
+
+$$
+\left(\tau_1 X_1^T X_1 + \tau_2 X_2^T X_2 + T_0^{-1}\right)\mu_\beta = 
+\tau_1 X_1^T y_1 + \tau_2 X_2^T y_2
+$$
+
+hence isolating $\mu_\beta$
+
+$$\mu_\beta = \Sigma_\beta\!\left(\tau_1 X_1^T y_1 + \tau_2 X_2^T y_2\right)$$
+
+and therefore $$
+\pi(\beta \mid \tau_1, \tau_2, X, Y) = N(\mu_\beta,\, \Sigma_\beta).
+$$
+
+Turning now to $\tau_1$, we collect all terms containing $\tau_1$ from the joint posterior: $$
+\pi(\tau_1 \mid \beta, \tau_2, X, Y)
+\propto \tau_1^{n_1/2 + a - 1}
+\exp\!\left\{-\tau_1\!\left(\frac{S_1}{2} + b\right)\right\}
+\cdot I_{\tau_1 > \tau_2}.
+$$ Recalling that a $G(\alpha, \gamma)$ distribution has kernel $\tau^{\alpha - 1} e^{-\gamma \tau}$, we match terms to identify $\alpha = a + n_1/2$ and $\gamma = b + S_1/2$, giving $$
+\pi(\tau_1 \mid \beta, \tau_2, X, Y)
+= G\!\left(a + \frac{n_1}{2},\; b + \frac{S_1}{2}\right) \cdot I_{\tau_1 > \tau_2},
+$$ where $S_1 = y_1^T y_1 - 2\beta^T X_1^T y_1 + \beta^T X_1^T X_1 \beta$.
+
+Finally, collecting all terms containing $\tau_2$ from the joint posterior: $$
+\pi(\tau_2 \mid \beta, \tau_1, X, Y)
+\propto \tau_2^{n_2/2 + a - 1}
+\exp\!\left\{-\tau_2\!\left(\frac{S_2}{2} + b\right)\right\}
+\cdot I_{\tau_1 > \tau_2}.
+$$ By the same argument, matching against the Gamma kernel with $\alpha = a + n_2/2$ and $\gamma = b + S_2/2$, we obtain $$
+\pi(\tau_2 \mid \beta, \tau_1, X, Y)
+= G\!\left(a + \frac{n_2}{2},\; b + \frac{S_2}{2}\right) \cdot I_{\tau_1 > \tau_2},
+$$ where $S_2 = y_2^T y_2 - 2\beta^T X_2^T y_2 + \beta^T X_2^T X_2 \beta$.
+
 ### b)
 
 ```{r, warning=FALSE, message=FALSE, echo=FALSE}
@@ -757,7 +869,7 @@ gibbsQ3 <- function(Y, X, samples, n1, burnin){
   # Both taus are known to come from a gamma prior
   # the betas are known to come from a normal
   t2  = rgamma(1, shape = 1, rate = 1)
-  t1  = tau2 + rgamma(1, shape = 1, rate = 1)  # ensures tau1 > tau2
+  t1  = t2 + rgamma(1, shape = 1, rate = 1)  # ensures tau1 > tau2
   beta  = rnorm(k + 1, mean = 0, sd = 1)
   
   # Storage
@@ -772,9 +884,9 @@ gibbsQ3 <- function(Y, X, samples, n1, burnin){
     # Conditionals:
     
     # Sample Beta | t1, t2
-    sigma_inv = t1 %*% t(X1) %*% X1 + t2 %*% t(X2) %*% X2 + T0
+    sigma_inv = t1 * t(X1) %*% X1 + t2 * t(X2) %*% X2 + T0
     sigma = solve(sigma_inv)
-    mu = sigma %*% (t1 %*% t(X1) %*% Y1 + t2 %*% t(X2) %*% Y2)
+    mu = sigma %*% (t1 * t(X1) %*% Y1 + t2 * t(X2) %*% Y2)
     beta = mvrnorm(1, mu = mu, Sigma = sigma)
       
     # Sample t1 | t2, Beta
