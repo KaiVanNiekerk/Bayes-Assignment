@@ -672,9 +672,103 @@ From our plot, we note a continuous upward trajectory of the true cell's posteri
 
 ```{r, warning=FALSE, message=FALSE, echo=FALSE}
 
+set.seed(2026)
+n_simulations = 100
+
+bayes_hours = numeric(n_simulations)
+random_hours = numeric(n_simulations)
+
+for (i in 1:n_simulations) {
+  
+  prior_sim = generate_lost(search_size, 10000)
+  true_grid_sim = generate_fisherman(search_size)
+  
+  #the bayesian implementation 
+  theta_sim = prior_sim
+  b_count = 0
+  found_bayes = FALSE
+  
+  while(!found_bayes){
+    b_count = b_count + 1
+    pr_success = theta_sim * detect_pr 
+    
+    target = which(pr_success == max(pr_success), arr.ind = TRUE)[1,]
+    r = target[1]
+    c = target[2]
+    
+    if(true_grid_sim[r, c] == 1){ 
+      if(rbinom(1, 1, prob = detect_pr[r, c]) == 1){
+        found_bayes = TRUE
+        break
+      }
+    }
+    
+    p_i = detect_pr[r, c] 
+    theta_i_old = theta_sim[r, c] 
+    
+    theta_sim = theta_sim / (1 - (p_i * theta_i_old))
+    theta_sim[r, c] = ((1 - p_i) * theta_i_old) / (1 - (p_i * theta_i_old))
+  }
+  
+  bayes_hours[i] = b_count
+  
+  #the random search 
+  r_count = 0
+  found_random = FALSE
+  
+  while(!found_random) {
+    r_count = r_count + 1
+    r_rand = sample(1:search_size, 1)
+    c_rand = sample(1:search_size, 1)
+    
+    if(true_grid_sim[r_rand, c_rand] == 1) {
+      if(rbinom(1, 1, prob = detect_pr[r_rand, c_rand]) == 1) {
+        found_random = TRUE
+        break
+      }
+    }
+  }
+  
+  random_hours[i] = r_count
+}
+```
+
+```{r, warning=FALSE, message=FALSE, echo=FALSE}
+
+results_df = data.frame(
+  Hours = c(bayes_hours, random_hours),
+  Strategy = factor(rep(c("Bayesian Search", "Random Search"), each = n_simulations))
+)
+
+ggplot(results_df, aes(x = Strategy, y = Hours, fill = Strategy)) +
+  geom_boxplot(alpha = 0.7) +
+  scale_fill_manual(values = c("steelblue", "red")) +
+  theme_minimal() +
+  labs(title = "Search Strategy Performance Comparisons for 100 Simulations)",
+       x = "Search Strategy",
+       y = "Hours to Find Fisherman") +
+  theme(legend.position = "none") 
+```
+
+```{r, warning=FALSE, message=FALSE, echo=FALSE}
+
+summary_stats <- data.frame(
+  Strategy = c("Bayesian Search", "Random Search"),
+  Mean = c(mean(bayes_hours), mean(random_hours)),
+  Median = c(median(bayes_hours), median(random_hours)),
+  SD = c(sd(bayes_hours), sd(random_hours)),
+  Min = c(min(bayes_hours), min(random_hours)),
+  Max = c(max(bayes_hours), max(random_hours))
+)
+
+knitr::kable(summary_stats, 
+             digits = 2, 
+             caption = "Summary Statistics over 100 Search Simulations")
 ```
 
 ### ii)
+
+Comparing the two strategies with respect to the box plots and their summary statistics, it is clear that the Bayesian search is far superior to the random search. We note that the Bayesian method had a significantly lower mean and standard deviation; this tells us that it is both highly consistent and continuously outperforms the random search on average. This shows that the Bayesian model's systematic process of updating and evaluating the search space is far better and faster at reaching the true location than uniform sampling.
 
 # Question 3: A Twist on Linear Regression
 
