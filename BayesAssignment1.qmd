@@ -386,8 +386,8 @@ legend("center",
 
 ```
 
-
 ## d)
+
 ```{r}
 # Code for B
 
@@ -484,8 +484,8 @@ for (j in 1:5) {
 }
 
 ```
-Given an informative prior of beta tilde that reflects the belief that a heavier more powerful car is less fuel effiecnt, has impacted our posterior beta values comapred to those with non-informative prior. We can see that displacement, power, and accelerations mean beta coefficients have become more negative. Meaning, holding the other predictors fixed, a one-unit increase in the scaled predictor is associated with a greater decrease in mpg than under the vague prior. How ever with weight, the mean beta coefficient has become less negative meaning that for the same weight input the mpg will decrease less than before.
-# Question 2: A Bayesian Search
+
+Given an informative prior of beta tilde that reflects the belief that a heavier more powerful car is less fuel effiecnt, has impacted our posterior beta values comapred to those with non-informative prior. We can see that displacement, power, and accelerations mean beta coefficients have become more negative. Meaning, holding the other predictors fixed, a one-unit increase in the scaled predictor is associated with a greater decrease in mpg than under the vague prior. How ever with weight, the mean beta coefficient has become less negative meaning that for the same weight input the mpg will decrease less than before. \# Question 2: A Bayesian Search
 
 ## a)
 
@@ -705,4 +705,49 @@ outlier.idx <- (n1 + 1):n      # Index set I2
 # Inflate the response for the outlier observations
 Y.contaminated <- Y
 Y.contaminated[outlier.idx] <- Y[outlier.idx] + rnorm(n2, mean = 0, sd = 15)
+```
+
+```{r}
+set.seed(2026)
+
+gibbsQ3 <- function(Y, X, samples, n1, burnin){
+  # dimensions
+  n = nrow(X)
+  k = ncol(X) - 1
+  n2 = n - n1
+  
+  X1 = X[1:n1,]
+  X2 = X[n2:n,]
+  Y1 = Y[1:n1]
+  Y2 = Y[n2:n]
+  
+  # Priors
+  T0 = diag(k + 1)
+  a = 1
+  b = 1
+  # Both taus are known to come from a gamma prior
+  # the betas are known to come from a normal
+  t2  = rgamma(1, shape = 1, rate = 1)
+  t1  = tau2 + rgamma(1, shape = 1, rate = 1)  # ensures tau1 > tau2
+  beta  = rnorm(k + 1, mean = 0, sd = 1)
+  
+  # Storage
+  b_samples = matrix(NA, nrow = samples, ncol = k + 1)
+  t1_samples = numeric(samples)
+  t2_samples = numeric(samples)
+  
+  reqSamples = samples + burnin
+  
+  # Simplifications
+  XtX = t(X) %*% X
+  XtY = t(X) %*% Y
+  b_hat = solve(XtX) %*% XtY
+  M_XtX = M + XtX
+  M_XtX_inv = solve(M_XtX)
+  
+  
+  YtY = t(Y) %*% Y
+  A2 = YtY + t(b_tilde) %*% M %*% 
+    b_tilde - t(mu_b) %*% M_XtX %*% mu_b
+}
 ```
