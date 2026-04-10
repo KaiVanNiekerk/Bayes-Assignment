@@ -197,7 +197,7 @@ beta = ans$beta
 
 ## c)
 
-### i)
+### i) Trace plots
 
 ```{r}
 
@@ -214,9 +214,7 @@ plot(beta[,4], type = "l", xlab = "iteration", ylab = expression(beta[3]), main 
 plot(beta[,5], type = "l", xlab = "iteration", ylab = expression(beta[4]), main = "Trace Plot: Acceleration")
 ```
 
-## ii)
-
-### i)
+## ii) Density plots
 
 ```{r}
 plot(density(beta[,1]),
@@ -270,7 +268,7 @@ for (j in 1:5) {
 
 ```
 
-## d)
+## d) Informative priors
 
 ```{r}
 # Code for B
@@ -918,4 +916,56 @@ ans = gibbsQ3(Y.contaminated, X, samples = 50000, n1 = 350, burnin = 5000)
 beta_q3  = ans$beta
 tau1_q3  = ans$tau1
 tau2_q3  = ans$tau2
+```
+
+## c)
+
+### i) Trace plots
+
+```{r}
+par(mfrow = c(3,2), mar = c(2,2,2,1))
+for(i in 1:5){
+  plot(beta_q3[,i], 
+       type = "l",
+       main = paste("Trace: Beta", j-1),
+       ylab = "", xlab = "Iteration")
+}
+
+par(mfrow = c(1, 2), mar = c(2, 2, 2, 1))
+plot(tau1_q3, type = "l", main = "Trace: Tau1", ylab = "", xlab = "Iteration")
+plot(tau2_q3, type = "l", main = "Trace: Tau2", ylab = "", xlab = "Iteration")
+```
+
+### ii)
+
+```{r}
+par(mfrow = c(3, 2), mar = c(3, 3, 3, 1))
+
+for(j in 1:5){
+  
+  d1 = density(beta[, j])      # Q1 posterior (vague prior, no outlier handling)
+  d3 = density(beta_q3[, j])   # Q3 posterior (two-variance model)
+  
+  # Set x and y limits to accommodate both densities
+  xlim = range(c(d1$x, d3$x))
+  ylim = range(c(d1$y, d3$y))
+  
+  plot(d1,
+       main = paste("Posterior Density:", coef_names[j]),
+       xlab = expression(beta),
+       ylab = "Density",
+       col  = "steelblue",
+       lwd  = 2,
+       xlim = xlim,
+       ylim = ylim)
+  
+  lines(d3, col = "red", lwd = 2, lty = 2)
+  
+  legend("topright",
+         legend = c("Q1: Standard", "Q3: Two-Variance"),
+         col    = c("steelblue", "red"),
+         lty    = c(1, 2),
+         lwd    = 2,
+         cex    = 0.8)
+}
 ```
