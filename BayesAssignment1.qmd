@@ -581,7 +581,7 @@ found = FALSE
 
 #info needed to be stored to answer bi and bii 
 true_prob = numeric() #for the true cells pr each iteration 
-stored_counts = c(25, 50, 75, 100) # The hours we want to save heatmaps for
+stored_counts = c(20, 40, 60, 80) # The hours we want to save heatmaps for
 store = data.frame() #stores grid data for our heatmap 
 
 while(!found){
@@ -621,15 +621,60 @@ while(!found){
     
     df = as.data.frame(as.table(theta))
     colnames(df) = c("X", "Y", "Probability")
-    df$X = as.numeric(as.character(df$X))
-    df$Y = as.numeric(as.character(df$Y))
+    df$X = as.numeric(df$X)
+    df$Y = as.numeric(df$Y)
     df$Count = paste("Hour", counts)
     
     store = rbind(store, df)
   }
 }
-cat("Fisherman found after:", counts," hours!\n") #remove 
 ```
+
+### i)
+
+```{r, warning=FALSE, message=FALSE, echo=FALSE}
+
+#ordered the factors chronologically for the facets
+store$Count = factor(store$Count, levels = paste("Hour", stored_counts))
+
+ggplot(store, aes(x = X, y = Y, fill = Probability)) +
+  geom_tile() +
+  scale_fill_viridis_c() + 
+  facet_wrap(~ Count) +
+  theme_minimal() +
+  labs(title = expression("Heatmap of Fisherman Location Probabilities Over Time"),
+       x = "X", y = "Y") +
+  theme(legend.position = "right")
+```
+
+Initial analysis of the location parameter across the measured hours shows that earlier periods prioritize searching the middle cells of our grid. This is a direct result of using a bivariate normal prior for the fisherman's likely coordinates. As time progresses and searches fail, the probability in these high-value zones decreases according to updating equation (2). Because the total probability must always sum to 1, these detection failures force the probabilities of the unsearched cells to increase via updating equation (3). In our heat maps, this is clearly visualized: the strongly held central beliefs deplete over time, driving the search progressively outward.
+
+### ii)
+
+```{r, warning=FALSE, message=FALSE, echo=FALSE}
+
+track_df = data.frame(Hour = 1:length(true_prob), 
+                       Probability = true_prob)
+
+ggplot(track_df, aes(x = Hour, y = Probability)) +
+  geom_line(color = "red", linewidth = 1) +
+  theme_minimal() +
+  labs(title = "Posterior Probability of the True Target Cell Over Time",
+       x = "Hours",
+       y = expression("Probability (" * theta * ")"))
+```
+
+From our plot, we note a continuous upward trajectory of the true cell's posterior probability (the fisherman's actual location). This is a result of our updating equation (3): as the probability of searched cells decreases following detection failures, the remaining unsearched cells—including the true cell—display a compensatory increase in their posterior probability. We also note that this continuous increase is not a guarantee; rather, it is the result of the crew not experiencing a 'near miss' (failing the visibility check while searching the true cell). Instead, the simulation only yielded detection failures in incorrect cells, allowing the true cell's probability to increase steadily until the fisherman was successfully detected on the first attempt at that location.
+
+## c)
+
+### i)
+
+```{r, warning=FALSE, message=FALSE, echo=FALSE}
+
+```
+
+### ii)
 
 # Question 3: A Twist on Linear Regression
 
