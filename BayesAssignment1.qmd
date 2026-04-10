@@ -197,7 +197,7 @@ beta = ans$beta
 
 ## c)
 
-### i)
+### i) Trace plots
 
 ```{r}
 
@@ -214,9 +214,7 @@ plot(beta[,4], type = "l", xlab = "iteration", ylab = expression(beta[3]), main 
 plot(beta[,5], type = "l", xlab = "iteration", ylab = expression(beta[4]), main = "Trace Plot: Acceleration")
 ```
 
-## ii)
-
-### i)
+## ii) Density plots
 
 ```{r}
 plot(density(beta[,1]),
@@ -224,53 +222,111 @@ plot(density(beta[,1]),
      xlab = expression(beta[0]),
      ylab = "Density")
 
-coef_names <- c("Intercept", "Displacement", "Horsepower", "Weight", "Acceleration")
+coef_names = c("Intercept", "Displacement", "Horsepower", "Weight", "Acceleration")
 # Compute OLS estimates for comparison
-beta_ols <- solve(t(X) %*% X) %*% t(X) %*% Y
+beta_ols = solve(t(X) %*% X) %*% t(X) %*% Y
+# Confidence Intervals
+sigma_ols = sum((Y - X %*% beta_ols)^2) / (n - ncol(X))
+se_ols = sqrt(diag(sigma_ols * solve(t(X) %*% X)))
+t_crit = qt(0.975, df = n - ncol(X))
+conf_lower = beta_ols - t_crit * se_ols
+conf_upper = beta_ols + t_crit * se_ols
+
+# Credibility Intervals
+cred_lower = apply(beta, 2, quantile, probs = 0.025)
+cred_upper = apply(beta, 2, quantile, probs = 0.975)
 
 # Compute posterior means
-beta_post_mean <- colMeans(beta)
+beta_post_mean = colMeans(beta)
 
 # Density plots
-par(mfrow = c(3, 2), mar = c(3,3,3,1))
+# par(mfrow = c(3, 2), mar = c(3,3,3,1))
+# for (j in 1:5) {
+#   
+#   d = density(beta[, j])
+#   
+#   plot(d,
+#        main = paste("Posterior Density:", coef_names[j]),
+#        xlab = expression(beta),
+#        ylab = "Density",
+#        col  = "steelblue",
+#        lwd  = 2)
+#   
+#   # Shade under the curve
+#   polygon(d, col = adjustcolor("steelblue", alpha.f = 0.2), border = NA)
+#   
+#   # Posterior mean
+#   abline(v = beta_post_mean[j],
+#          col = "darkblue",
+#          lwd = 2,
+#          lty = 1)
+#   
+#   # OLS estimate
+#   abline(v = beta_ols[j],
+#          col = "red",
+#          lwd = 2,
+#          lty = 2)
+#   
+#   # Confidence intervals
+#   abline(v = conf_lower[j], col = "orange", lwd = 1, lty = 3)
+#   abline(v = conf_upper[j], col = "orange", lwd = 1, lty = 3)
+#   
+#   # Credibility intervals
+#   abline(v = cred_lower[j], col = "forestgreen", lwd = 1, lty = 3)
+#   abline(v = cred_upper[j], col = "forestgreen", lwd = 1, lty = 3)
+#   
+#   # Legend
+#   legend("topright",
+#          legend = c("Posterior Mean", "OLS Estimate"),
+#          col    = c("darkblue", "red"),
+#          lty    = c(1, 2),
+#          lwd    = 2,
+#          cex    = 0.8)
+
+layout(matrix(c(1,2,3,4,5,6,7,7), nrow = 4, byrow = TRUE),
+       heights = c(1, 1, 1, 0.2))
+
+par(mar = c(3, 3, 3, 1))
 for (j in 1:5) {
   
-  d <- density(beta[, j])
+  d = density(beta[, j])
+  xlim = range(c(d$x, conf_lower[j], conf_upper[j]))
   
   plot(d,
        main = paste("Posterior Density:", coef_names[j]),
        xlab = expression(beta),
        ylab = "Density",
        col  = "steelblue",
-       lwd  = 2)
+       lwd  = 2,
+       xlim = xlim)
   
-  # Shade under the curve
   polygon(d, col = adjustcolor("steelblue", alpha.f = 0.2), border = NA)
   
-  # Posterior mean
-  abline(v = beta_post_mean[j],
-         col = "darkblue",
-         lwd = 2,
-         lty = 1)
-  
-  # OLS estimate
-  abline(v = beta_ols[j],
-         col = "red",
-         lwd = 2,
-         lty = 2)
-  
-  # Legend
-  legend("topright",
-         legend = c("Posterior Mean", "OLS Estimate"),
-         col    = c("darkblue", "red"),
-         lty    = c(1, 2),
-         lwd    = 2,
-         cex    = 0.8)
+  abline(v = beta_post_mean[j], col = "darkblue",    lwd = 2, lty = 1)
+  abline(v = beta_ols[j],       col = "red",         lwd = 2, lty = 2)
+  abline(v = conf_lower[j],     col = "orange",      lwd = 1, lty = 3)
+  abline(v = conf_upper[j],     col = "orange",      lwd = 1, lty = 3)
+  abline(v = cred_lower[j],     col = "forestgreen", lwd = 1, lty = 3)
+  abline(v = cred_upper[j],     col = "forestgreen", lwd = 1, lty = 3)
 }
+
+# Shared legend in bottom row
+par(mar = c(0, 0, 0, 0))
+plot.new()
+legend("center",
+       legend = c("Posterior Mean", "OLS Estimate",
+                  "95% Confidence Interval", "95% Credibility Interval"),
+       col    = c("darkblue", "red", "orange", "forestgreen"),
+       lty    = c(1, 2, 3, 3),
+       lwd    = 2,
+       horiz  = TRUE,
+       cex    = 0.8,
+       bty    = "n")
+
 
 ```
 
-## d)
+## d) Informative priors
 
 ```{r}
 # Code for B
@@ -312,7 +368,7 @@ gibbs <- function(Y, X, samples){
     # Actual sampling
      
     for(i in 1:samples){
-      sigma[i] = 1 / rgamma(posterior_a, posterior_b)
+      sigma[i] = 1 / rgamma(1, posterior_a, posterior_b)
       beta[i,] = mvrnorm(1, mu_b, sigma[i] * M_XtX_inv)
     }
     return(list(sigma = sigma, beta = beta))
@@ -323,18 +379,18 @@ sigma1 = ans$sigma
 beta1 = ans$beta
 
 
-coef_names <- c("Intercept", "Displacement", "Horsepower", "Weight", "Acceleration")
+coef_names = c("Intercept", "Displacement", "Horsepower", "Weight", "Acceleration")
 # Compute OLS estimates for comparison
-beta_ols <- solve(t(X) %*% X) %*% t(X) %*% Y
+beta_ols = solve(t(X) %*% X) %*% t(X) %*% Y
 
 # Compute posterior means
-beta_post_mean <- colMeans(beta1)
+beta_post_mean = colMeans(beta1)
 
 # Density plots
 par(mfrow = c(3, 2), mar = c(3,3,3,1))
 for (j in 1:5) {
   
-  d <- density(beta1[, j])
+  d = density(beta1[, j])
   
   plot(d,
        main = paste("Posterior Density:", coef_names[j]),
@@ -849,13 +905,15 @@ Y.contaminated[outlier.idx] <- Y[outlier.idx] + rnorm(n2, mean = 0, sd = 15)
 ```
 
 ```{r}
+library(truncdist)
+# This package is sued to get the truncated version of the gamma dist to ensure that Indicator function for our gamma can be applied
+
 set.seed(2026)
 
 gibbsQ3 <- function(Y, X, samples, n1, burnin){
   # dimensions
   n = nrow(X)
   k = ncol(X) - 1
-  n2 = n - n1
   
   X1 = X[1:n1,]
   X2 = X[n2:n,]
@@ -890,9 +948,82 @@ gibbsQ3 <- function(Y, X, samples, n1, burnin){
     beta = mvrnorm(1, mu = mu, Sigma = sigma)
       
     # Sample t1 | t2, Beta
-    
+    S1 = sum((Y1 - X1 %*% beta)^2)
+    t1 = rtrunc(1, spec = "gamma", a = t2, b = Inf,
+                shape = a + n1/2, rate = b + S1/2)
     
     # Sample t2 | t1, Beta
+    S2 = sum((Y2 - X2 %*% beta)^2)
+    t2 = rtrunc(1, spec = "gamma", a = 0, b = t1,
+                shape = a + n2/2, rate = b + S2/2)
+    
+    # Only store post burnin samples
+    if(i > burnin){
+      idx = i - burnin
+      b_samples[idx,] = beta
+      t1_samples[idx] = t1
+      t2_samples[idx] = t2
+    }
   }
+  
+  return(list(beta = b_samples, tau1 = t1_samples, tau2 = t2_samples))
+}
+
+ans = gibbsQ3(Y.contaminated, X, samples = 50000, n1 = 350, burnin = 5000)
+
+beta_q3  = ans$beta
+tau1_q3  = ans$tau1
+tau2_q3  = ans$tau2
+```
+
+## c)
+
+### i) Trace plots
+
+```{r}
+par(mfrow = c(3,2), mar = c(2,2,2,1))
+for(i in 1:5){
+  plot(beta_q3[,i], 
+       type = "l",
+       main = paste("Trace: Beta", j-1),
+       ylab = "", xlab = "Iteration")
+}
+
+par(mfrow = c(1, 2), mar = c(2, 2, 2, 1))
+plot(tau1_q3, type = "l", main = "Trace: Tau1", ylab = "", xlab = "Iteration")
+plot(tau2_q3, type = "l", main = "Trace: Tau2", ylab = "", xlab = "Iteration")
+```
+
+### ii)
+
+```{r}
+par(mfrow = c(3, 2), mar = c(3, 3, 3, 1))
+
+for(j in 1:5){
+  
+  d1 = density(beta[, j])      # Q1 posterior (vague prior, no outlier handling)
+  d3 = density(beta_q3[, j])   # Q3 posterior (two-variance model)
+  
+  # Set x and y limits to accommodate both densities
+  xlim = range(c(d1$x, d3$x))
+  ylim = range(c(d1$y, d3$y))
+  
+  plot(d1,
+       main = paste("Posterior Density:", coef_names[j]),
+       xlab = expression(beta),
+       ylab = "Density",
+       col  = "steelblue",
+       lwd  = 2,
+       xlim = xlim,
+       ylim = ylim)
+  
+  lines(d3, col = "red", lwd = 2, lty = 2)
+  
+  legend("topright",
+         legend = c("Q1: Standard", "Q3: Two-Variance"),
+         col    = c("steelblue", "red"),
+         lty    = c(1, 2),
+         lwd    = 2,
+         cex    = 0.8)
 }
 ```
