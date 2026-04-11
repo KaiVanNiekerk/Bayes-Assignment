@@ -218,9 +218,7 @@ plot(beta[,4], type = "l", xlab = "iteration", ylab = expression(beta[3]), main 
 plot(beta[,5], type = "l", xlab = "iteration", ylab = expression(beta[4]), main = "Trace Plot: Acceleration")
 ```
 
-From our trace plots for the intercept and the four predictor coefficients, we note that the sampling chains remain completely flat and tightly packed across all 50000 iterations. We note that there is no visible drifting upward or downward over time; this tells us that the Gibbs sampler has successfully converged and reached stationarity early on. Furthermore, the rapid jumping of the lines shows that the algorithm is mixing well and manages to explore the entire probability space. This shows that our sampling approach is valid, and we can utilize these generated values to create our posterior density plots.
-
-## ii) Density plots
+### ii)
 
 ```{r}
 coef_names = c("Intercept", "Displacement", "Horsepower", "Weight", "Acceleration")
@@ -286,9 +284,19 @@ legend("center",
 
 ### Posterior mean and OLS estimate
 
-### Confidence intervals
+The OLS estimate and the posterior mean lie close together for every single beta coefficient (intercept looks like it further apart but its axis is more zoomed in). We can thus say that the vague prior had very little influence on the posterior mean as it still lies close to the OLS estimate.
 
-### Credibility intervals
+### Confidence and Credibility intervals
+
+A Frequentest confidence interval does not make a probability statement, the value is fixed and the interval is random around it. It means that if the experiment was repeated many times the interval would contain the true value 95% of the time. A 95% Bayesian credibility intervals makes a probability statement: given the observed data we have a 0.95 probability that the true parameter lies within this interval for the posterior.
+
+In the plots the confidence intervals and the credibility intervals lie near each other and in some cases even on top of each other. This again is a result of the vague prior. When the prior contributes little to the posterior the credibility interval approaches the confidence intervals.
+
+### Important variables
+
+Using the credibility intervals we can see that weight is the most important predictor as it is the furthest from zero. The distribution is entirely negative and has a posterior mean of around -4.5 mpg. Displacement and horse power are also both negative predictors of mpg but to a lesser extent. Horse power's credibility intervals are entirely within the negative band thus showing its negative relationship with mpg. Displacement's credibility Intervals is mostly negative but on its upper end it past 0. This means there is some small posterior probability that displacement has a positive effect on mpg, so we cannot conclusively say it is a significant negative predictor with 95% certainty. Acceleration's credibility intervals straddles zero showing that it is quite uncertain and unpredictable in its relationship to mpg with a close to equal posterior probability of a negative or positive association.
+
+These findings align with our intuition as we expect heavier vehicles to have a lower mpg. Higehr horse power engines should burn more fuel leading them to be less fuel efficient and thus having a lower mpg. With a larger displacmenet we have a larger engine and we expect this to burn more fuel which our model predicts it should most of the time leading to a lower mpg. Lastly I would not say that high acceleration leads to a fuel hungry car and thus a lower mpg which is reflected in our ambigious results for acceleration.
 
 ## d) 
 
@@ -830,7 +838,7 @@ hence isolating $\mu_\beta$
 $$\mu_\beta = \Sigma_\beta\!\left(\tau_1 X_1^T y_1 + \tau_2 X_2^T y_2\right)$$
 
 and therefore $$
-\pi(\beta \mid \tau_1, \tau_2, X, Y) = N(\mu_\beta,\, \Sigma_\beta).
+\pi(\beta \mid \tau_1, \tau_2, X, Y) \sim N(\mu_\beta,\, \Sigma_\beta).
 $$
 
 Turning now to $\tau_1$, we collect all terms containing $\tau_1$ from the joint posterior: $$
@@ -840,7 +848,7 @@ Turning now to $\tau_1$, we collect all terms containing $\tau_1$ from the joint
 \cdot I_{\tau_1 > \tau_2}.
 $$ Recalling that a $G(\alpha, \gamma)$ distribution has kernel $\tau^{\alpha - 1} e^{-\gamma \tau}$, we match terms to identify $\alpha = a + n_1/2$ and $\gamma = b + S_1/2$, giving $$
 \pi(\tau_1 \mid \beta, \tau_2, X, Y)
-= G\!\left(a + \frac{n_1}{2},\; b + \frac{S_1}{2}\right) \cdot I_{\tau_1 > \tau_2},
+\sim G\!\left(a + \frac{n_1}{2},\; b + \frac{S_1}{2}\right) \cdot I_{\tau_1 > \tau_2},
 $$ where $S_1 = y_1^T y_1 - 2\beta^T X_1^T y_1 + \beta^T X_1^T X_1 \beta$.
 
 Finally, collecting all terms containing $\tau_2$ from the joint posterior: $$
@@ -850,7 +858,7 @@ Finally, collecting all terms containing $\tau_2$ from the joint posterior: $$
 \cdot I_{\tau_1 > \tau_2}.
 $$ By the same argument, matching against the Gamma kernel with $\alpha = a + n_2/2$ and $\gamma = b + S_2/2$, we obtain $$
 \pi(\tau_2 \mid \beta, \tau_1, X, Y)
-= G\!\left(a + \frac{n_2}{2},\; b + \frac{S_2}{2}\right) \cdot I_{\tau_1 > \tau_2},
+\sim G\!\left(a + \frac{n_2}{2},\; b + \frac{S_2}{2}\right) \cdot I_{\tau_1 > \tau_2},
 $$ where $S_2 = y_2^T y_2 - 2\beta^T X_2^T y_2 + \beta^T X_2^T X_2 \beta$.
 
 ### b)
