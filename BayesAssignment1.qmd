@@ -12,13 +12,14 @@ library(MASS)
 #This dataset uses white space as a separator, so read.table is used here
 url <- "https://archive.ics.uci.edu/ml/machine-learning-databases/auto-mpg/auto-mpg.data"
 
-auto <- read.table(
-  url,
-  header = FALSE,
-  na.strings = "?",
-  col.names = c("mpg", "cylinders", "displacement", "horsepower", 
-                "weight", "acceleration", "model_year", "origin", "car_name")
-)
+# auto <- read.table(
+#   url,
+#   header = FALSE,
+#   na.strings = "?",
+#   col.names = c("mpg", "cylinders", "displacement", "horsepower", 
+#                 "weight", "acceleration", "model_year", "origin", "car_name")
+# )
+auto = read.csv("auto.csv")
 
 #Remove rows with missing values
 auto <- na.omit(auto)
@@ -183,7 +184,7 @@ gibbs <- function(Y, X, samples){
     # Actual sampling
      
     for(i in 1:samples){
-      sigma[i] = 1 / rgamma(posterior_a, posterior_b)
+      sigma[i] = 1 / rgamma(1, posterior_a, posterior_b)
       beta[i,] = mvrnorm(1, mu_b, sigma[i] * M_XtX_inv)
     }
     return(list(sigma = sigma, beta = beta))
@@ -217,20 +218,14 @@ plot(beta[,5], type = "l", xlab = "iteration", ylab = expression(beta[4]), main 
 ## ii) Density plots
 
 ```{r}
-plot(density(beta[,1]),
-     main = "Posterior Density: Intercept",
-     xlab = expression(beta[0]),
-     ylab = "Density")
-
-coef_names = c("Intercept", "Displacement", "Horsepower", "Weight", "Acceleration")
 # Compute OLS estimates for comparison
 beta_ols = solve(t(X) %*% X) %*% t(X) %*% Y
 # Confidence Intervals
 sigma_ols = sum((Y - X %*% beta_ols)^2) / (n - ncol(X))
-se_ols = sqrt(diag(sigma_ols * solve(t(X) %*% X)))
+se_ols = as.vector(sqrt(diag(sigma_ols * solve(t(X) %*% X))))
 t_crit = qt(0.975, df = n - ncol(X))
-conf_lower = beta_ols - t_crit * se_ols
-conf_upper = beta_ols + t_crit * se_ols
+conf_lower = as.vector(beta_ols - t_crit * se_ols)
+conf_upper = as.vector(beta_ols + t_crit * se_ols)
 
 # Credibility Intervals
 cred_lower = apply(beta, 2, quantile, probs = 0.025)
@@ -240,50 +235,8 @@ cred_upper = apply(beta, 2, quantile, probs = 0.975)
 beta_post_mean = colMeans(beta)
 
 # Density plots
-# par(mfrow = c(3, 2), mar = c(3,3,3,1))
-# for (j in 1:5) {
-#   
-#   d = density(beta[, j])
-#   
-#   plot(d,
-#        main = paste("Posterior Density:", coef_names[j]),
-#        xlab = expression(beta),
-#        ylab = "Density",
-#        col  = "steelblue",
-#        lwd  = 2)
-#   
-#   # Shade under the curve
-#   polygon(d, col = adjustcolor("steelblue", alpha.f = 0.2), border = NA)
-#   
-#   # Posterior mean
-#   abline(v = beta_post_mean[j],
-#          col = "darkblue",
-#          lwd = 2,
-#          lty = 1)
-#   
-#   # OLS estimate
-#   abline(v = beta_ols[j],
-#          col = "red",
-#          lwd = 2,
-#          lty = 2)
-#   
-#   # Confidence intervals
-#   abline(v = conf_lower[j], col = "orange", lwd = 1, lty = 3)
-#   abline(v = conf_upper[j], col = "orange", lwd = 1, lty = 3)
-#   
-#   # Credibility intervals
-#   abline(v = cred_lower[j], col = "forestgreen", lwd = 1, lty = 3)
-#   abline(v = cred_upper[j], col = "forestgreen", lwd = 1, lty = 3)
-#   
-#   # Legend
-#   legend("topright",
-#          legend = c("Posterior Mean", "OLS Estimate"),
-#          col    = c("darkblue", "red"),
-#          lty    = c(1, 2),
-#          lwd    = 2,
-#          cex    = 0.8)
 
-layout(matrix(c(1,2,3,4,5,6,7,7), nrow = 4, byrow = TRUE),
+layout(matrix(c(1,2,3,4,5,0,6,6), nrow = 4, byrow = TRUE),
        heights = c(1, 1, 1, 0.2))
 
 par(mar = c(3, 3, 3, 1))
@@ -298,16 +251,15 @@ for (j in 1:5) {
        ylab = "Density",
        col  = "steelblue",
        lwd  = 2,
-       xlim = xlim)
-  
-  polygon(d, col = adjustcolor("steelblue", alpha.f = 0.2), border = NA)
+       xlim = xlim
+       )
   
   abline(v = beta_post_mean[j], col = "darkblue",    lwd = 2, lty = 1)
-  abline(v = beta_ols[j],       col = "red",         lwd = 2, lty = 2)
-  abline(v = conf_lower[j],     col = "orange",      lwd = 1, lty = 3)
-  abline(v = conf_upper[j],     col = "orange",      lwd = 1, lty = 3)
-  abline(v = cred_lower[j],     col = "forestgreen", lwd = 1, lty = 3)
-  abline(v = cred_upper[j],     col = "forestgreen", lwd = 1, lty = 3)
+  abline(v = beta_ols[j],       col = "red",         lwd = 2, lty = 1)
+  abline(v = conf_lower[j],     col = "orange",      lwd = 2, lty = 2)
+  abline(v = conf_upper[j],     col = "orange",      lwd = 2, lty = 2)
+  abline(v = cred_lower[j],     col = "forestgreen", lwd = 2, lty = 3)
+  abline(v = cred_upper[j],     col = "forestgreen", lwd = 2, lty = 3)
 }
 
 # Shared legend in bottom row
@@ -317,7 +269,7 @@ legend("center",
        legend = c("Posterior Mean", "OLS Estimate",
                   "95% Confidence Interval", "95% Credibility Interval"),
        col    = c("darkblue", "red", "orange", "forestgreen"),
-       lty    = c(1, 2, 3, 3),
+       lty    = c(1, 1, 2, 3),
        lwd    = 2,
        horiz  = TRUE,
        cex    = 0.8,
@@ -325,6 +277,12 @@ legend("center",
 
 
 ```
+
+### Posterior mean and OLS estimate
+
+### Confidence intervals
+
+### Credibility intervals
 
 ## d) Informative priors
 
@@ -334,7 +292,7 @@ legend("center",
 set.seed(2026)
 
 # pass Y in as matrix
-gibbs <- function(Y, X, samples){
+gibbsInformative <- function(Y, X, samples){
   
     # Dimensions
     n = nrow(X)
@@ -374,7 +332,7 @@ gibbs <- function(Y, X, samples){
     return(list(sigma = sigma, beta = beta))
 }
 
-ans = gibbs(as.matrix(Y), X, 50000)
+ans = gibbsInformative(as.matrix(Y), X, 50000)
 sigma1 = ans$sigma
 beta1 = ans$beta
 
@@ -387,41 +345,45 @@ beta_ols = solve(t(X) %*% X) %*% t(X) %*% Y
 beta_post_mean = colMeans(beta1)
 
 # Density plots
-par(mfrow = c(3, 2), mar = c(3,3,3,1))
+layout(matrix(c(1,2,3,4,5,0,6,6), nrow = 4, byrow = TRUE),
+       heights = c(1, 1, 1, 0.2))
+par(mar = c(3, 3, 3, 1))
+
 for (j in 1:5) {
   
-  d = density(beta1[, j])
+  d_vague = density(beta[, j])
+  d_informative = density(beta1[, j])
+  ylim = range(c(d_vague$y, d_informative$y))
+  ylim[2] = ylim[2] + 0.2
   
-  plot(d,
+  plot(d_vague,
        main = paste("Posterior Density:", coef_names[j]),
-       xlab = expression(beta1),
+       xlab = expression(beta),
        ylab = "Density",
        col  = "steelblue",
-       lwd  = 2)
+       lwd  = 2,
+       ylim = ylim)
   
-  # Shade under the curve
-  polygon(d, col = adjustcolor("steelblue", alpha.f = 0.2), border = NA)
+  polygon(d_vague, col = adjustcolor("steelblue", alpha.f = 0.2), border = NA)
   
-  # Posterior mean
-  abline(v = beta_post_mean[j],
-         col = "darkblue",
-         lwd = 2,
-         lty = 1)
+  lines(d_informative, col = "coral", lwd = 2)
+  polygon(d_informative, col = adjustcolor("coral", alpha.f = 0.2), border = NA)
   
-  # OLS estimate
-  abline(v = beta_ols[j],
-         col = "red",
-         lwd = 2,
-         lty = 2)
-  
-  # Legend
-  legend("topright",
-         legend = c("Posterior Mean", "OLS Estimate"),
-         col    = c("darkblue", "red"),
-         lty    = c(1, 2),
-         lwd    = 2,
-         cex    = 0.8)
+  abline(v = colMeans(beta)[j],  col = "darkblue", lwd = 2, lty = 2)
+  abline(v = colMeans(beta1)[j], col = "darkred",  lwd = 2, lty = 2)
 }
+
+par(mar = c(0, 0, 0, 0))
+plot.new()
+legend("center",
+       legend = c("Vague Prior Posterior", "Informative Prior Posterior",
+                  "Vague Prior Mean",      "Informative Prior Mean"),
+       col    = c("steelblue", "coral", "darkblue", "darkred"),
+       lty    = c(1, 1, 2, 2),
+       lwd    = 2,
+       horiz  = TRUE,
+       cex    = 0.8,
+       bty    = "n")
 
 ```
 
