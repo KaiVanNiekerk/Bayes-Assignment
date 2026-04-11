@@ -198,7 +198,7 @@ beta = ans$beta
 
 ## c)
 
-### i) Trace plots
+### i) 
 
 ```{r}
 
@@ -214,6 +214,8 @@ plot(beta[,4], type = "l", xlab = "iteration", ylab = expression(beta[3]), main 
 
 plot(beta[,5], type = "l", xlab = "iteration", ylab = expression(beta[4]), main = "Trace Plot: Acceleration")
 ```
+
+From our trace plots for the intercept and the four predictor coefficients, we note that the sampling chains remain completely flat and tightly packed across all 50000 iterations. We note that there is no visible drifting upward or downward over time; this tells us that the Gibbs sampler has successfully converged and reached stationarity early on. Furthermore, the rapid jumping of the lines shows that the algorithm is mixing well and manages to explore the entire probability space. This shows that our sampling approach is valid, and we can utilize these generated values to create our posterior density plots.
 
 ## ii) Density plots
 
