@@ -198,7 +198,7 @@ beta = ans$beta
 
 ## c)
 
-### i) 
+### i)
 
 ```{r}
 
@@ -390,7 +390,7 @@ legend("center",
 
 ```
 
-Given an informative prior of beta tilde that reflects the belief that a heavier more powerful car is less fuel effiecnt, has impacted our posterior beta values comapred to those with non-informative prior. We can see that displacement, power, and accelerations mean beta coefficients have become more negative. Meaning, holding the other predictors fixed, a one-unit increase in the scaled predictor is associated with a greater decrease in mpg than under the vague prior. How ever with weight, the mean beta coefficient has become less negative meaning that for the same weight input the mpg will decrease less than before.
+The density plots illustrate the influence of introducing an informative prior \tilde{\beta} designed to reflect that heavier, higher-powered vehicles exhibit lower fuel efficiency. As expected, this prior shifted the posterior distributions away from the pure data-driven estimates given our initial use of the uninformative prior. We observe that the posterior means for displacement, horsepower, and acceleration shifted leftward, becoming more negative. Consequently, the model now attributes a harsher MPG penalty to these specific features. Interestingly, the posterior mean for weight became slightly less negative. This is likely a compensatory effect due to multicollinearity; as the prior forced horsepower displacement and acceleration to absorb more of the negative impact on MPG, the weight coefficient was thus adjusted upward to balance the overall regression equation. We also note that the informative prior plots appear to be both narrower and more peaked compared to the uninformative prior plots. This is a direct result of the addition of our informative prior information which increases our overall precision resulting in a tighter more confident estimate of our parameters.
 
 # Question 2: A Bayesian Search
 
