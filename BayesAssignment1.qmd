@@ -143,6 +143,8 @@ Therefore:
 
 $$ \sigma^2 \mid y, X \sim IG\!\left(a + \frac{n}{2},\ b + \frac{A_2}{2}\right) $$
 
+## b)
+
 ```{r, warning=FALSE, message=FALSE, echo=FALSE}
 
 # Code for B
@@ -287,7 +289,7 @@ legend("center",
 
 ### Credibility intervals
 
-## d) Informative priors
+## d) 
 
 ```{r}
 # Code for B
@@ -952,7 +954,7 @@ tau2_q3  = ans$tau2
 
 ## c)
 
-### i) Trace plots
+### i) 
 
 ```{r}
 par(mfrow = c(3,2), mar = c(2,2,2,1))
