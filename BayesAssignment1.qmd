@@ -867,7 +867,6 @@ Y.contaminated[outlier.idx] <- Y[outlier.idx] + rnorm(n2, mean = 0, sd = 15)
 ```
 
 ```{r}
-#library(truncdist)
 # This function will be used to sample from a truncated gamma dist
 # Allowing us to find the allowable range for our gamma, then sampling a random value from a uniformw ithin these bounds and taking that probability and finding the correspondign quantile. Thus sampling from a truncated gamma.
 rgamma_trunc <- function(shape, rate, lower, upper) {
@@ -879,12 +878,6 @@ rgamma_trunc <- function(shape, rate, lower, upper) {
   u = runif(1, p_lower, p_upper)
   qgamma(u, shape = shape, rate = rate)
 }
-# rgamma_trunc <- function(shape, rate, lower, upper) {
-#   repeat {
-#     x = rgamma(1, shape = shape, rate = rate)
-#     if(x > lower && x < upper) return(x)
-#   }
-# }
 
 set.seed(2026)
 
