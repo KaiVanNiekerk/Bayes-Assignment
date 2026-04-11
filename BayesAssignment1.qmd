@@ -202,7 +202,8 @@ beta = ans$beta
 
 ### i)
 
-```{r}
+```{r, warning=FALSE, message=FALSE, echo=FALSE}
+#| fig-cap: "Trace Plots for MCMC Gibbs Sampler"
 
 par(mfrow = c(3,2), mar = c(2,2,2,1))
 
@@ -291,8 +292,8 @@ legend("center",
 
 ## d) 
 
-```{r}
-# Code for B
+```{r, warning=FALSE, message=FALSE, echo=FALSE}
+#| fig-cap: "Posterior Density Comparison: Vague vs. Informative Priors"
 
 set.seed(2026)
 
