@@ -143,6 +143,8 @@ Therefore:
 
 $$ \sigma^2 \mid y, X \sim IG\!\left(a + \frac{n}{2},\ b + \frac{A_2}{2}\right) $$
 
+## b)
+
 ```{r, warning=FALSE, message=FALSE, echo=FALSE}
 
 # Code for B
@@ -198,9 +200,10 @@ beta = ans$beta
 
 ## c)
 
-### i) Trace plots
+### i)
 
-```{r}
+```{r, warning=FALSE, message=FALSE, echo=FALSE}
+#| fig-cap: "Trace Plots for MCMC Gibbs Sampler"
 
 par(mfrow = c(3,2), mar = c(2,2,2,1))
 
@@ -295,10 +298,10 @@ Using the credibility intervals we can see that weight is the most important pre
 
 These findings align with our intuition as we expect heavier vehicles to have a lower mpg. Higehr horse power engines should burn more fuel leading them to be less fuel efficient and thus having a lower mpg. With a larger displacmenet we have a larger engine and we expect this to burn more fuel which our model predicts it should most of the time leading to a lower mpg. Lastly I would not say that high acceleration leads to a fuel hungry car and thus a lower mpg which is reflected in our ambigious results for acceleration.
 
-## d) Informative priors
+## d) 
 
-```{r}
-# Code for B
+```{r, warning=FALSE, message=FALSE, echo=FALSE}
+#| fig-cap: "Posterior Density Comparison: Vague vs. Informative Priors"
 
 set.seed(2026)
 
@@ -398,7 +401,7 @@ legend("center",
 
 ```
 
-Given an informative prior of beta tilde that reflects the belief that a heavier more powerful car is less fuel effiecnt, has impacted our posterior beta values comapred to those with non-informative prior. We can see that displacement, power, and accelerations mean beta coefficients have become more negative. Meaning, holding the other predictors fixed, a one-unit increase in the scaled predictor is associated with a greater decrease in mpg than under the vague prior. How ever with weight, the mean beta coefficient has become less negative meaning that for the same weight input the mpg will decrease less than before.
+The density plots illustrate the influence of introducing an informative prior \tilde{\beta} designed to reflect that heavier, higher-powered vehicles exhibit lower fuel efficiency. As expected, this prior shifted the posterior distributions away from the pure data-driven estimates given our initial use of the uninformative prior. We observe that the posterior means for displacement, horsepower, and acceleration shifted leftward, becoming more negative. Consequently, the model now attributes a harsher MPG penalty to these specific features. Interestingly, the posterior mean for weight became slightly less negative. This is likely a compensatory effect due to multicollinearity; as the prior forced horsepower displacement and acceleration to absorb more of the negative impact on MPG, the weight coefficient was thus adjusted upward to balance the overall regression equation. We also note that the informative prior plots appear to be both narrower and more peaked compared to the uninformative prior plots. This is a direct result of the addition of our informative prior information which increases our overall precision resulting in a tighter more confident estimate of our parameters.
 
 # Question 2: A Bayesian Search
 
@@ -960,7 +963,7 @@ tau2_q3  = ans$tau2
 
 ## c)
 
-### i) Trace plots
+### i) 
 
 ```{r}
 par(mfrow = c(3,2), mar = c(2,2,2,1))
