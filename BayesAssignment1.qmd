@@ -218,6 +218,7 @@ plot(beta[,5], type = "l", xlab = "iteration", ylab = expression(beta[4]), main 
 ## ii) Density plots
 
 ```{r}
+coef_names = c("Intercept", "Displacement", "Horsepower", "Weight"       "Acceleration")
 # Compute OLS estimates for comparison
 beta_ols = solve(t(X) %*% X) %*% t(X) %*% Y
 # Confidence Intervals
