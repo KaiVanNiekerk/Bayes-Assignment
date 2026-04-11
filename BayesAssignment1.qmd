@@ -867,8 +867,17 @@ Y.contaminated[outlier.idx] <- Y[outlier.idx] + rnorm(n2, mean = 0, sd = 15)
 ```
 
 ```{r}
-library(truncdist)
-# This package is sued to get the truncated version of the gamma dist to ensure that Indicator function for our gamma can be applied
+# This function will be used to sample from a truncated gamma dist
+# Allowing us to find the allowable range for our gamma, then sampling a random value from a uniformw ithin these bounds and taking that probability and finding the correspondign quantile. Thus sampling from a truncated gamma.
+rgamma_trunc <- function(shape, rate, lower, upper) {
+  p_lower = pgamma(lower, shape = shape, rate = rate)
+  p_upper = pgamma(upper, shape = shape, rate = rate)
+  p_upper = min(p_upper, 1 - 1e-10) # ensures upper cant be 1, was breaking code
+  if(p_lower >= p_upper) p_lower = p_upper - 1e-15
+  
+  u = runif(1, p_lower, p_upper)
+  qgamma(u, shape = shape, rate = rate)
+}
 
 set.seed(2026)
 
@@ -878,9 +887,9 @@ gibbsQ3 <- function(Y, X, samples, n1, burnin){
   k = ncol(X) - 1
   
   X1 = X[1:n1,]
-  X2 = X[n2:n,]
+  X2 = X[(n1+1):n,]
   Y1 = Y[1:n1]
-  Y2 = Y[n2:n]
+  Y2 = Y[(n1+1):n]
   
   # Priors
   T0 = diag(k + 1)
@@ -911,13 +920,13 @@ gibbsQ3 <- function(Y, X, samples, n1, burnin){
       
     # Sample t1 | t2, Beta
     S1 = sum((Y1 - X1 %*% beta)^2)
-    t1 = rtrunc(1, spec = "gamma", a = t2, b = Inf,
-                shape = a + n1/2, rate = b + S1/2)
+    t1 = rgamma_trunc(shape = a + n1/2, rate = b + S1/2, lower = t2, upper = Inf)
+    #cat("t1", t1)
     
     # Sample t2 | t1, Beta
     S2 = sum((Y2 - X2 %*% beta)^2)
-    t2 = rtrunc(1, spec = "gamma", a = 0, b = t1,
-                shape = a + n2/2, rate = b + S2/2)
+    t2 = rgamma_trunc(shape = a + n2/2, rate = b + S2/2, lower = 0, upper = t1)
+    #cat("t2", t2)
     
     # Only store post burnin samples
     if(i > burnin){
@@ -947,7 +956,7 @@ par(mfrow = c(3,2), mar = c(2,2,2,1))
 for(i in 1:5){
   plot(beta_q3[,i], 
        type = "l",
-       main = paste("Trace: Beta", j-1),
+       main = paste("Trace: Beta", i-1),
        ylab = "", xlab = "Iteration")
 }
 
@@ -959,14 +968,15 @@ plot(tau2_q3, type = "l", main = "Trace: Tau2", ylab = "", xlab = "Iteration")
 ### ii)
 
 ```{r}
-par(mfrow = c(3, 2), mar = c(3, 3, 3, 1))
+layout(matrix(c(1,2,3,4,5,0,6,6), nrow = 4, byrow = TRUE),
+       heights = c(1, 1, 1, 0.2))
+par(mar = c(3, 3, 3, 1))
 
 for(j in 1:5){
   
-  d1 = density(beta[, j])      # Q1 posterior (vague prior, no outlier handling)
-  d3 = density(beta_q3[, j])   # Q3 posterior (two-variance model)
+  d1 = density(beta[, j])
+  d3 = density(beta_q3[, j])
   
-  # Set x and y limits to accommodate both densities
   xlim = range(c(d1$x, d3$x))
   ylim = range(c(d1$y, d3$y))
   
@@ -979,13 +989,19 @@ for(j in 1:5){
        xlim = xlim,
        ylim = ylim)
   
+  polygon(d1, col = adjustcolor("steelblue", alpha.f = 0.2), border = NA)
   lines(d3, col = "red", lwd = 2, lty = 2)
-  
-  legend("topright",
-         legend = c("Q1: Standard", "Q3: Two-Variance"),
-         col    = c("steelblue", "red"),
-         lty    = c(1, 2),
-         lwd    = 2,
-         cex    = 0.8)
+  polygon(d3, col = adjustcolor("red", alpha.f = 0.2), border = NA)
 }
+
+par(mar = c(0, 0, 0, 0))
+plot.new()
+legend("center",
+       legend = c("Q1: Standard", "Q3: Two-Variance"),
+       col    = c("steelblue", "red"),
+       lty    = c(1, 2),
+       lwd    = 2,
+       horiz  = TRUE,
+       cex    = 0.8,
+       bty    = "n")
 ```
