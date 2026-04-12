@@ -1,6 +1,49 @@
 ---
-title: "Bayes Assignment 1"
+title: ""
+author: ""
+date: ""
+format:
+  pdf
+execute:
+  echo: false
+  warning: false
+  message: false
 ---
+
+\begin{titlepage}
+\centering
+
+\vspace*{1.5cm}
+
+\includegraphics[width=0.22\textwidth]{UCT_logo.png}
+
+\vspace{1cm}
+
+{\Large \textbf{University of Cape Town}\par}
+
+\vspace{1.5cm}
+
+{\LARGE \textbf{Bayes Assignment}\par}
+
+\vspace{0.8cm}
+
+{\large Predicting mpg using Bayesian methods\par}
+
+\vspace{1.5cm}
+
+{\large
+\begin{tabular}{c}
+Joshua Orelowitz [ORLJOS001] \\
+Kai Van Nie Kerk [VNKKAI001] \\
+Benjamin Franco  [FRNBEN003]
+\end{tabular}
+\par}
+
+\vspace{1.2cm}
+
+\end{titlepage}
+
+\setcounter{page}{1}
 
 ```{r, warning=FALSE, message=FALSE, echo=FALSE}
 
@@ -74,7 +117,13 @@ $$ \beta^T(X^TX + M^{-1})\beta - 2\beta^T(X^Ty + M^{-1}\tilde{\beta}) + y^Ty + \
 
 so that the joint posterior is:
 
-$$ \pi(\beta, \sigma^2 \mid y, X) \propto (\sigma^2)^{-\left(\frac{n+k+1}{2} + a + 1\right)} \exp\left\{-\frac{1}{2\sigma^2}\left[\beta^T(X^TX + M^{-1})\beta - 2\beta^T(X^Ty + M^{-1}\tilde{\beta}) + y^Ty + \tilde{\beta}^TM^{-1}\tilde{\beta} + 2b\right]\right\} $$
+$$ 
+\begin{aligned}
+\pi(\beta, \sigma^2 \mid y, X) &\propto (\sigma^2)^{-\left(\frac{n+k+1}{2} + a + 1\right)} \\
+&\quad \cdot\exp\left\{-\frac{1}{2\sigma^2}\left[\beta^T(X^TX + M^{-1})\beta - 2\beta^T(X^Ty + M^{-1}\tilde{\beta})\right.\right.\\
+&\quad \left.\left. + y^Ty + \tilde{\beta}^TM^{-1}\tilde{\beta} + 2b\right]\right\}
+\end{aligned}
+$$
 
 To obtain the conditional posterior for $\beta$, we treat $\sigma^2$ as fixed and drop all $\beta$-free terms:
 
@@ -104,15 +153,29 @@ $$ \beta^T(M + X^TX)\beta - 2\beta^T(X^TX\hat{\beta} + M\tilde{\beta}) = (\beta 
 
 Substituting back and splitting the exponential using $\exp\{A + B\} = \exp\{A\}\cdot\exp\{B\}$:
 
-$$ \pi(\beta, \sigma^2 \mid y, X) \propto (\sigma^2)^{-\left(\frac{n+k+1}{2} + a + 1\right)} \cdot \exp\!\left\{-\frac{1}{2\sigma^2}(\beta - \mu_\beta)^T(M + X^TX)(\beta - \mu_\beta)\right\} \cdot \exp\!\left\{-\frac{1}{2\sigma^2}\left(y^Ty + \tilde{\beta}^TM\tilde{\beta} + 2b - \mu_\beta^T(M + X^TX)\mu_\beta\right)\right\} $$
+$$ 
+\begin{aligned}
+\pi(\beta, \sigma^2 \mid y, X) \propto (\sigma^2)^{-\left(\frac{n+k+1}{2} + a + 1\right)} \cdot \exp\!\left\{-\frac{1}{2\sigma^2}(\beta - \mu_\beta)^T(M + X^TX)(\beta - \mu_\beta)\right\} \\
+\cdot \exp\!\left\{-\frac{1}{2\sigma^2}\left(y^Ty + \tilde{\beta}^TM\tilde{\beta} + 2b - \mu_\beta^T(M + X^TX)\mu_\beta\right)\right\} 
+\end{aligned}
+$$
 
 Only the first exponential depends on $\beta$, so integrating out $\beta$:
 
-$$ \pi(\sigma^2 \mid y, X) \propto (\sigma^2)^{-\left(\frac{n+k+1}{2} + a + 1\right)} \cdot \exp\!\left\{-\frac{1}{2\sigma^2}\left(y^Ty + \tilde{\beta}^TM\tilde{\beta} + 2b - \mu_\beta^T(M + X^TX)\mu_\beta\right)\right\} \cdot \int_\beta \exp\!\left\{-\frac{1}{2\sigma^2}(\beta - \mu_\beta)^T(M + X^TX)(\beta - \mu_\beta)\right\}d\beta $$
+$$ 
+\begin{aligned}
+\pi(\sigma^2 \mid y, X) \propto (\sigma^2)^{-\left(\frac{n+k+1}{2} + a + 1\right)} \cdot \exp\!\left\{-\frac{1}{2\sigma^2}\left(y^Ty + \tilde{\beta}^TM\tilde{\beta} + 2b - \mu_\beta^T(M + X^TX)\mu_\beta\right)\right\} \\
+\cdot \int_\beta \exp\!\left\{-\frac{1}{2\sigma^2}(\beta - \mu_\beta)^T(M + X^TX)(\beta - \mu_\beta)\right\}d\beta 
+\end{aligned}
+$$
 
 To evaluate the integral we multiply and divide by the normalising constant of a $N_{k+1}\!\left(\mu_\beta, \sigma^2(M + X^TX)^{-1}\right)$ distribution:
 
-$$ \int_\beta \exp\!\left\{-\frac{1}{2\sigma^2}(\beta - \mu_\beta)^T(M + X^TX)(\beta - \mu_\beta)\right\}d\beta = (2\pi)^{(k+1)/2}\left|\sigma^2(M + X^TX)^{-1}\right|^{1/2} \int_\beta \frac{1}{(2\pi)^{(k+1)/2}\left|\sigma^2(M+X^TX)^{-1}\right|^{1/2}}  \exp\!\left\{-\frac{1}{2\sigma^2}(\beta-\mu_\beta)^T(M+X^TX)(\beta-\mu_\beta)\right\}d\beta $$
+$$ 
+\begin{aligned}
+\int_\beta \exp\!\left\{-\frac{1}{2\sigma^2}(\beta - \mu_\beta)^T(M + X^TX)(\beta - \mu_\beta)\right\}d\beta = (2\pi)^{(k+1)/2}\left|\sigma^2(M + X^TX)^{-1}\right|^{1/2} \\\int_\beta \frac{1}{(2\pi)^{(k+1)/2}\left|\sigma^2(M+X^TX)^{-1}\right|^{1/2}}  \exp\!\left\{-\frac{1}{2\sigma^2}(\beta-\mu_\beta)^T(M+X^TX)(\beta-\mu_\beta)\right\}d\beta 
+\end{aligned}
+$$
 
 Since the integrand is exactly the $N_{k+1}\!\left(\mu_\beta, \sigma^2(M+X^TX)^{-1}\right)$ density the integral evaluates to 1, leaving:
 
@@ -144,6 +207,8 @@ Therefore:
 $$ \sigma^2 \mid y, X \sim IG\!\left(a + \frac{n}{2},\ b + \frac{A_2}{2}\right) $$
 
 ## b)
+
+This question was entirely code, which has been provided in the hand-in.
 
 ```{r, warning=FALSE, message=FALSE, echo=FALSE}
 
@@ -218,9 +283,9 @@ plot(beta[,4], type = "l", xlab = "iteration", ylab = expression(beta[3]), main 
 plot(beta[,5], type = "l", xlab = "iteration", ylab = expression(beta[4]), main = "Trace Plot: Acceleration")
 ```
 
-### Trace PLot Interpretation:
-From the above trace plots of each regression coefficient, we can see that the posterior samples converge. This means the sampled values are fluctuating around a stable level, so the samples are likely representative. of our posterior distribution. This allows us to use these samples to estimate confidence intervals, posterior means, and density plots in the following questions. In summary posterior summaries based on these draws are trustworthy and reasonable.
+### Trace Plot Interpretation:
 
+From the above trace plots of each regression coefficient, we can see that the posterior samples converge. This means the sampled values are fluctuating around a stable level, so the samples are likely representative of our posterior distribution. This allows us to use these samples to estimate confidence intervals, posterior means, and density plots in the following questions. In summary posterior summaries based on these draws are trustworthy and reasonable.
 
 ### ii)
 
@@ -292,7 +357,7 @@ The OLS estimate and the posterior mean lie close together for every single beta
 
 ### Confidence and Credibility intervals
 
-A Frequentest confidence interval does not make a probability statement, the value is fixed and the interval is random around it. It means that if the experiment was repeated many times the interval would contain the true value 95% of the time. A 95% Bayesian credibility intervals makes a probability statement: given the observed data we have a 0.95 probability that the true parameter lies within this interval for the posterior.
+A Frequentist confidence interval does not make a probability statement, the value is fixed and the interval is random around it. It means that if the experiment was repeated many times the interval would contain the true value 95% of the time. A 95% Bayesian credibility interval makes a probability statement: given the observed data we have a 0.95 probability that the true parameter lies within this interval for the posterior.
 
 In the plots the confidence intervals and the credibility intervals lie near each other and in some cases even on top of each other. This again is a result of the vague prior. When the prior contributes little to the posterior the credibility interval approaches the confidence intervals.
 
@@ -300,7 +365,7 @@ In the plots the confidence intervals and the credibility intervals lie near eac
 
 Using the credibility intervals we can see that weight is the most important predictor as it is the furthest from zero. The distribution is entirely negative and has a posterior mean of around -4.5 mpg. Displacement and horse power are also both negative predictors of mpg but to a lesser extent. Horse power's credibility intervals are entirely within the negative band thus showing its negative relationship with mpg. Displacement's credibility Intervals is mostly negative but on its upper end it past 0. This means there is some small posterior probability that displacement has a positive effect on mpg, so we cannot conclusively say it is a significant negative predictor with 95% certainty. Acceleration's credibility intervals straddles zero showing that it is quite uncertain and unpredictable in its relationship to mpg with a close to equal posterior probability of a negative or positive association.
 
-These findings align with our intuition as we expect heavier vehicles to have a lower mpg. Higehr horse power engines should burn more fuel leading them to be less fuel efficient and thus having a lower mpg. With a larger displacmenet we have a larger engine and we expect this to burn more fuel which our model predicts it should most of the time leading to a lower mpg. Lastly I would not say that high acceleration leads to a fuel hungry car and thus a lower mpg which is reflected in our ambigious results for acceleration.
+These findings align with our intuition as we expect heavier vehicles to have a lower mpg. Higher horse power engines should burn more fuel leading them to be less fuel efficient and thus having a lower mpg. With a larger displacement we have a larger engine and we expect this to burn more fuel which our model predicts it should most of the time leading to a lower mpg. Lastly I would not say that high acceleration leads to a fuel hungry car and thus a lower mpg which is reflected in our ambiguous results for acceleration.
 
 ## d)
 
@@ -471,7 +536,7 @@ $$
 P(Z_i = 0 \mid Y_j = 1) = 1
 $$
 
-The denominator $P(Z_i = 0)$ remains the same as calculated above. Substituting these pieces into the formula yields the updating equation for all other cells (equation 3:
+The denominator $P(Z_i = 0)$ remains the same as calculated above. Substituting these pieces into the formula yields the updating equation for all other cells (equation 3)
 
 $$
 \theta_{j,\text{new}} = \frac{\theta_j}{1 - p_i\theta_i}
@@ -769,16 +834,16 @@ S_2 = (y_2 - X_2\beta)^T(y_2 - X_2\beta).
 $$
 
 The prior distributions and their kernels are $$
-\begin{align*}
+\begin{aligned}
 \beta \sim N(0, T_0) \quad &\Rightarrow \quad p(\beta) \propto \exp\!\left\{-\frac{1}{2}\beta^T T_0^{-1} \beta\right\}, \\
 \tau_1 \sim G(a, b) \quad &\Rightarrow \quad p(\tau_1) \propto \tau_1^{a-1} e^{-b\tau_1}, \\
 \tau_2 \mid \tau_1 \sim G(a, b)\cdot I_{\tau_1 > \tau_2} \quad &\Rightarrow \quad p(\tau_2 \mid \tau_1) \propto \tau_2^{a-1} e^{-b\tau_2} \cdot I_{\tau_1 > \tau_2}.
-\end{align*}
+\end{aligned}
 $$
 
 The joint posterior is proportional to the likelihood times all priors:
 
-$$\begin{align*}
+$$\begin{aligned}
 \pi(\beta, \tau_1, \tau_2 \mid X, Y)
 &\propto \tau_1^{n_1/2}\, \tau_2^{n_2/2}
    \exp\!\left\{-\frac{\tau_1}{2} S_1 - \frac{\tau_2}{2} S_2\right\}
@@ -792,7 +857,7 @@ $$\begin{align*}
    - b\tau_1 - b\tau_2
    - \frac{1}{2}\beta^T T_0^{-1}\beta
 \right\}.
-\end{align*}
+\end{aligned}
 $$
 
 Expanding $S_1$ and $S_2$:
@@ -866,6 +931,8 @@ $$ By the same argument, matching against the Gamma kernel with $\alpha = a + n_
 $$ where $S_2 = y_2^T y_2 - 2\beta^T X_2^T y_2 + \beta^T X_2^T X_2 \beta$.
 
 ### b)
+
+This question was entirely code, which has been provided in the hand-in.
 
 ```{r, warning=FALSE, message=FALSE, echo=FALSE}
 
@@ -987,7 +1054,6 @@ plot(tau2_q3, type = "l", main = "Trace: Tau2", ylab = "", xlab = "Iteration")
 
 From the above trace plots of our regression coefficients as well as $\tau_1$ and $\tau_2$, we can see that we reached convergence. This follows from Question 1 that due to convergence we can say these samples are likely representative of the posterior distribution and can use them to find posterior means, credibility intervals, and density plots.
 
-
 ### ii)
 
 ```{r}
@@ -1028,6 +1094,7 @@ legend("center",
        cex    = 0.8,
        bty    = "n")
 ```
+
 ### Comparing the above samples to those in Question 1:
 
 From the above graphs we can see that the shape of the posterior distribution has changed. From our two-variance posterior density we can see that samples are centered more tightly around the mean. This could be due to the fact that the two-variance model in Question 3 allows the outlying observations to have a separate, larger variance, making the model more robust to outliers than the standard posterior distribution in Question 1.
@@ -1035,4 +1102,3 @@ From the above graphs we can see that the shape of the posterior distribution ha
 Commenting on the sample values, for our intercept we can see that the mean has shifted to the left of our standard posterior distribution. For our coefficients, Displacement and Acceleration's mean has shifted to the left, meaning that increased acceleration and displacement reduce mpg more than in the standard posterior distribution. However, for Weight and Horsepower the mean has shifted to the right, more for Weight than Horsepower, meaning that increased Weight and Horsepower reduces mpg less than in the standard posterior distribution.
 
 Overall, comparing Question 1 and Question 3 shows that the standard one-variance model is more sensitive to outliers, while the two-variance model is more robust because it accounts for abnormal variable observations separately. This reduces the influence of contaminated observations on the posterior estimates and changes both the location and spread of the posterior distributions.
-
