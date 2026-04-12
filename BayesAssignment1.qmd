@@ -218,6 +218,10 @@ plot(beta[,4], type = "l", xlab = "iteration", ylab = expression(beta[3]), main 
 plot(beta[,5], type = "l", xlab = "iteration", ylab = expression(beta[4]), main = "Trace Plot: Acceleration")
 ```
 
+### Trace PLot Interpretation:
+From the above trace plots of each regression coefficient, we can see that the posterior samples converge. This means the sampled values are fluctuating around a stable level, so the samples are likely representative. of our posterior distribution. This allows us to use these samples to estimate confidence intervals, posterior means, and density plots in the following questions. In summary posterior summaries based on these draws are trustworthy and reasonable.
+
+
 ### ii)
 
 ```{r}
@@ -979,6 +983,11 @@ plot(tau1_q3, type = "l", main = "Trace: Tau1", ylab = "", xlab = "Iteration")
 plot(tau2_q3, type = "l", main = "Trace: Tau2", ylab = "", xlab = "Iteration")
 ```
 
+### Convergence:
+
+From the above trace plots of our regression coefficients as well as $\tau_1$ and $\tau_2$, we can see that we reached convergence. This follows from Question 1 that due to convergence we can say these samples are likely representative of the posterior distribution and can use them to find posterior means, credibility intervals, and density plots.
+
+
 ### ii)
 
 ```{r}
@@ -1019,3 +1028,11 @@ legend("center",
        cex    = 0.8,
        bty    = "n")
 ```
+### Comparing the above samples to those in Question 1:
+
+From the above graphs we can see that the shape of the posterior distribution has changed. From our two-variance posterior density we can see that samples are centered more tightly around the mean. This could be due to the fact that the two-variance model in Question 3 allows the outlying observations to have a separate, larger variance, making the model more robust to outliers than the standard posterior distribution in Question 1.
+
+Commenting on the sample values, for our intercept we can see that the mean has shifted to the left of our standard posterior distribution. For our coefficients, Displacement and Acceleration's mean has shifted to the left, meaning that increased acceleration and displacement reduce mpg more than in the standard posterior distribution. However, for Weight and Horsepower the mean has shifted to the right, more for Weight than Horsepower, meaning that increased Weight and Horsepower reduces mpg less than in the standard posterior distribution.
+
+Overall, comparing Question 1 and Question 3 shows that the standard one-variance model is more sensitive to outliers, while the two-variance model is more robust because it accounts for abnormal variable observations separately. This reduces the influence of contaminated observations on the posterior estimates and changes both the location and spread of the posterior distributions.
+
