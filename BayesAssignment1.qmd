@@ -10,6 +10,7 @@ execute:
   message: false
 ---
 
+```{=tex}
 \begin{titlepage}
 \centering
 
@@ -34,7 +35,7 @@ execute:
 {\large
 \begin{tabular}{c}
 Joshua Orelowitz [ORLJOS001] \\
-Kai Van Nie Kerk [VNKKAI001] \\
+Kai Van Niekerk [VNKKAI001] \\
 Benjamin Franco  [FRNBEN003]
 \end{tabular}
 \par}
@@ -42,7 +43,7 @@ Benjamin Franco  [FRNBEN003]
 \vspace{1.2cm}
 
 \end{titlepage}
-
+```
 \setcounter{page}{1}
 
 ```{r, warning=FALSE, message=FALSE, echo=FALSE}
