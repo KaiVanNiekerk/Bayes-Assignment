@@ -698,6 +698,7 @@ Initial analysis of the location parameter across the measured hours shows that 
 
 ```{r, warning=FALSE, message=FALSE, echo=FALSE}
 
+#note there is no particular seed you should run to display the jagged pattern, instead you should just subtract a large decimal like 0.5 from the true cell rbinom detection probability to always force its detection to be a small value. 
 track_df = data.frame(Hour = 1:length(true_prob), 
                        Probability = true_prob)
 
