@@ -1,0 +1,852 @@
+% Options for packages loaded elsewhere
+\PassOptionsToPackage{unicode}{hyperref}
+\PassOptionsToPackage{hyphens}{url}
+\PassOptionsToPackage{dvipsnames,svgnames,x11names}{xcolor}
+%
+\documentclass[
+  letterpaper,
+  DIV=11,
+  numbers=noendperiod]{scrartcl}
+
+\usepackage{amsmath,amssymb}
+\usepackage{iftex}
+\ifPDFTeX
+  \usepackage[T1]{fontenc}
+  \usepackage[utf8]{inputenc}
+  \usepackage{textcomp} % provide euro and other symbols
+\else % if luatex or xetex
+  \usepackage{unicode-math}
+  \defaultfontfeatures{Scale=MatchLowercase}
+  \defaultfontfeatures[\rmfamily]{Ligatures=TeX,Scale=1}
+\fi
+\usepackage{lmodern}
+\ifPDFTeX\else  
+    % xetex/luatex font selection
+\fi
+% Use upquote if available, for straight quotes in verbatim environments
+\IfFileExists{upquote.sty}{\usepackage{upquote}}{}
+\IfFileExists{microtype.sty}{% use microtype if available
+  \usepackage[]{microtype}
+  \UseMicrotypeSet[protrusion]{basicmath} % disable protrusion for tt fonts
+}{}
+\makeatletter
+\@ifundefined{KOMAClassName}{% if non-KOMA class
+  \IfFileExists{parskip.sty}{%
+    \usepackage{parskip}
+  }{% else
+    \setlength{\parindent}{0pt}
+    \setlength{\parskip}{6pt plus 2pt minus 1pt}}
+}{% if KOMA class
+  \KOMAoptions{parskip=half}}
+\makeatother
+\usepackage{xcolor}
+\setlength{\emergencystretch}{3em} % prevent overfull lines
+\setcounter{secnumdepth}{-\maxdimen} % remove section numbering
+% Make \paragraph and \subparagraph free-standing
+\ifx\paragraph\undefined\else
+  \let\oldparagraph\paragraph
+  \renewcommand{\paragraph}[1]{\oldparagraph{#1}\mbox{}}
+\fi
+\ifx\subparagraph\undefined\else
+  \let\oldsubparagraph\subparagraph
+  \renewcommand{\subparagraph}[1]{\oldsubparagraph{#1}\mbox{}}
+\fi
+
+
+\providecommand{\tightlist}{%
+  \setlength{\itemsep}{0pt}\setlength{\parskip}{0pt}}\usepackage{longtable,booktabs,array}
+\usepackage{calc} % for calculating minipage widths
+% Correct order of tables after \paragraph or \subparagraph
+\usepackage{etoolbox}
+\makeatletter
+\patchcmd\longtable{\par}{\if@noskipsec\mbox{}\fi\par}{}{}
+\makeatother
+% Allow footnotes in longtable head/foot
+\IfFileExists{footnotehyper.sty}{\usepackage{footnotehyper}}{\usepackage{footnote}}
+\makesavenoteenv{longtable}
+\usepackage{graphicx}
+\makeatletter
+\def\maxwidth{\ifdim\Gin@nat@width>\linewidth\linewidth\else\Gin@nat@width\fi}
+\def\maxheight{\ifdim\Gin@nat@height>\textheight\textheight\else\Gin@nat@height\fi}
+\makeatother
+% Scale images if necessary, so that they will not overflow the page
+% margins by default, and it is still possible to overwrite the defaults
+% using explicit options in \includegraphics[width, height, ...]{}
+\setkeys{Gin}{width=\maxwidth,height=\maxheight,keepaspectratio}
+% Set default figure placement to htbp
+\makeatletter
+\def\fps@figure{htbp}
+\makeatother
+
+\KOMAoption{captions}{tableheading}
+\makeatletter
+\makeatother
+\makeatletter
+\makeatother
+\makeatletter
+\@ifpackageloaded{caption}{}{\usepackage{caption}}
+\AtBeginDocument{%
+\ifdefined\contentsname
+  \renewcommand*\contentsname{Table of contents}
+\else
+  \newcommand\contentsname{Table of contents}
+\fi
+\ifdefined\listfigurename
+  \renewcommand*\listfigurename{List of Figures}
+\else
+  \newcommand\listfigurename{List of Figures}
+\fi
+\ifdefined\listtablename
+  \renewcommand*\listtablename{List of Tables}
+\else
+  \newcommand\listtablename{List of Tables}
+\fi
+\ifdefined\figurename
+  \renewcommand*\figurename{Figure}
+\else
+  \newcommand\figurename{Figure}
+\fi
+\ifdefined\tablename
+  \renewcommand*\tablename{Table}
+\else
+  \newcommand\tablename{Table}
+\fi
+}
+\@ifpackageloaded{float}{}{\usepackage{float}}
+\floatstyle{ruled}
+\@ifundefined{c@chapter}{\newfloat{codelisting}{h}{lop}}{\newfloat{codelisting}{h}{lop}[chapter]}
+\floatname{codelisting}{Listing}
+\newcommand*\listoflistings{\listof{codelisting}{List of Listings}}
+\makeatother
+\makeatletter
+\@ifpackageloaded{caption}{}{\usepackage{caption}}
+\@ifpackageloaded{subcaption}{}{\usepackage{subcaption}}
+\makeatother
+\makeatletter
+\@ifpackageloaded{tcolorbox}{}{\usepackage[skins,breakable]{tcolorbox}}
+\makeatother
+\makeatletter
+\@ifundefined{shadecolor}{\definecolor{shadecolor}{rgb}{.97, .97, .97}}
+\makeatother
+\makeatletter
+\makeatother
+\makeatletter
+\makeatother
+\ifLuaTeX
+  \usepackage{selnolig}  % disable illegal ligatures
+\fi
+\IfFileExists{bookmark.sty}{\usepackage{bookmark}}{\usepackage{hyperref}}
+\IfFileExists{xurl.sty}{\usepackage{xurl}}{} % add URL line breaks if available
+\urlstyle{same} % disable monospaced font for URLs
+\hypersetup{
+  colorlinks=true,
+  linkcolor={blue},
+  filecolor={Maroon},
+  citecolor={Blue},
+  urlcolor={Blue},
+  pdfcreator={LaTeX via pandoc}}
+
+\author{}
+\date{}
+
+\begin{document}
+\ifdefined\Shaded\renewenvironment{Shaded}{\begin{tcolorbox}[interior hidden, breakable, boxrule=0pt, frame hidden, enhanced, sharp corners, borderline west={3pt}{0pt}{shadecolor}]}{\end{tcolorbox}}\fi
+
+\begin{titlepage}
+\centering
+
+\vspace*{1.5cm}
+
+\includegraphics[width=0.22\textwidth]{UCT_logo.png}
+
+\vspace{1cm}
+
+{\Large \textbf{University of Cape Town}\par}
+
+\vspace{1.5cm}
+
+{\LARGE \textbf{Bayes Assignment}\par}
+
+\vspace{0.8cm}
+
+{\large Predicting mpg using Bayesian methods\par}
+
+\vspace{1.5cm}
+
+{\large
+\begin{tabular}{c}
+Joshua Orelowitz [ORLJOS001] \\
+Kai Van Nie Kerk [VNKKAI001] \\
+Benjamin Franco  [FRNBEN003]
+\end{tabular}
+\par}
+
+\vspace{1.2cm}
+
+\end{titlepage}
+
+\setcounter{page}{1}
+
+\begin{verbatim}
+    displacement horsepower    weight acceleration
+1 1     1.075915  0.6632851 0.6197483    -1.283618
+2 1     1.486832  1.5725848 0.8422577    -1.464852
+3 1     1.181033  1.1828849 0.5396921    -1.646086
+4 1     1.047246  1.1828849 0.5361602    -1.283618
+5 1     1.028134  0.9230850 0.5549969    -1.827320
+6 1     2.241772  2.4299245 1.6051468    -2.008554
+\end{verbatim}
+
+\hypertarget{question-1-linear-regression-with-gibbs-sampling}{%
+\section{Question 1: Linear Regression with Gibbs
+Sampling}\label{question-1-linear-regression-with-gibbs-sampling}}
+
+\hypertarget{a}{%
+\subsection{a)}\label{a}}
+
+Given the linear regression model \(y_i = x_i^T \beta + e_i\) where
+\(e_i \sim N(0, \sigma^2)\), each observation satisfies
+\(y_i \mid x_i, \beta, \sigma^2 \sim N(x_i^T\beta, \sigma^2)\). The
+likelihood over all \(n\) observations is therefore:
+
+\[ L(\beta, \sigma^2 \mid y, X) = \prod_{i=1}^{n} \frac{1}{\sqrt{2\pi\sigma^2}} \exp\left\{-\frac{(y_i - x_i^T\beta)^2}{2\sigma^2}\right\} \propto (\sigma^2)^{-n/2} \exp\left\{-\frac{1}{2\sigma^2}(y - X\beta)^T(y - X\beta)\right\} \]
+
+From the prior
+\(\beta \mid \sigma^2 \sim N_{k+1}(\tilde{\beta}, \sigma^2 M)\), the
+covariance matrix is \(\sigma^2 M\) and so the precision matrix is
+\(\frac{1}{\sigma^2}M^{-1}\), giving the prior density:
+
+\[ \pi(\beta \mid \sigma^2) \propto (\sigma^2)^{-(k+1)/2} \exp\left\{-\frac{1}{2\sigma^2}(\beta - \tilde{\beta})^T M^{-1} (\beta - \tilde{\beta})\right\} \]
+
+From the prior \(\sigma^2 \sim IG(a, b)\), the prior density is:
+
+\[ \pi(\sigma^2) \propto (\sigma^2)^{-(a+1)} \exp\left\{-\frac{b}{\sigma^2}\right\} \]
+
+By Bayes' theorem, the joint posterior is proportional to the product of
+the likelihood and both priors:
+
+\[ \pi(\beta, \sigma^2 \mid y, X) \propto L(\beta, \sigma^2 \mid y, X) \times \pi(\beta \mid \sigma^2) \times \pi(\sigma^2) \]
+
+Multiplying all three pieces together and collecting powers of
+\(\sigma^2\) and grouping the exps:
+
+\[ \pi(\beta, \sigma^2 \mid y, X) \propto (\sigma^2)^{-\left(\frac{n+k+1}{2} + a + 1\right)} \exp\left\{-\frac{1}{2\sigma^2}\left[(y - X\beta)^T(y-X\beta) + (\beta - \tilde{\beta})^T M^{-1}(\beta - \tilde{\beta}) + 2b\right]\right\} \]
+
+Expanding the two terms inside the exponent separately:
+
+\[ (y - X\beta)^T(y - X\beta) = y^Ty - 2\beta^TX^Ty + \beta^TX^TX\beta \]
+
+\[ (\beta - \tilde{\beta})^TM^{-1}(\beta - \tilde{\beta}) = \beta^TM^{-1}\beta - 2\beta^TM^{-1}\tilde{\beta} + \tilde{\beta}^TM^{-1}\tilde{\beta} \]
+
+and grouping into \(\beta\)-dependent and \(\beta\)-free terms, the
+exponent becomes:
+
+\[ \beta^T(X^TX + M^{-1})\beta - 2\beta^T(X^Ty + M^{-1}\tilde{\beta}) + y^Ty + \tilde{\beta}^TM^{-1}\tilde{\beta} + 2b \]
+
+so that the joint posterior is:
+
+\[ 
+\begin{aligned}
+\pi(\beta, \sigma^2 \mid y, X) &\propto (\sigma^2)^{-\left(\frac{n+k+1}{2} + a + 1\right)} \\
+&\quad \cdot\exp\left\{-\frac{1}{2\sigma^2}\left[\beta^T(X^TX + M^{-1})\beta - 2\beta^T(X^Ty + M^{-1}\tilde{\beta})\right.\right.\\
+&\quad \left.\left. + y^Ty + \tilde{\beta}^TM^{-1}\tilde{\beta} + 2b\right]\right\}
+\end{aligned}
+\]
+
+To obtain the conditional posterior for \(\beta\), we treat \(\sigma^2\)
+as fixed and drop all \(\beta\)-free terms:
+
+\[ \pi(\beta \mid \sigma^2, y, X) \propto \exp\left\{-\frac{1}{2\sigma^2}\left[\beta^T(X^TX + M^{-1})\beta - 2\beta^T(X^Ty + M^{-1}\tilde{\beta})\right]\right\} \]
+
+We recognise this as the kernel of a multivariate normal by pattern
+matching to the form
+\(-\frac{1}{2}(\beta - \mu_\beta)^T \Sigma^{-1} (\beta - \mu_\beta)\).
+Comparing the \(-\frac{1}{2\sigma^2}\) outside the bracket in our
+posterior against the \(-\frac{1}{2}\) in the MVN kernel, and matching
+the quadratic term \(\beta^T(\cdot)\beta\) against
+\(\beta^T\Sigma^{-1}\beta\), we identify:
+
+\[ \Sigma^{-1} = \frac{1}{\sigma^2}(X^TX + M^{-1}) \implies \Sigma = \sigma^2(X^TX + M^{-1})^{-1} \]
+
+Matching the linear term \(-2\beta^T(\cdot)\) uses the fact that in a
+multivariate normal kernel this term must equal
+\(\frac{1}{\sigma^2}\Sigma^{-1}\mu_\beta\), giving:
+
+\[ \frac{1}{\sigma^2}(X^TX + M^{-1})\mu_\beta = \frac{1}{\sigma^2}(X^Ty + M^{-1}\tilde{\beta}) \]
+
+Thus when isolating \(\mu_ \beta\):
+\[ \mu_\beta = (X^TX + M^{-1})^{-1}(X^Ty + M^{-1}\tilde{\beta}) \]
+
+Since \(\hat{\beta} = (X^TX)^{-1}X^Ty\) implies
+\(X^Ty = X^TX\hat{\beta}\), and from the assignment assumptions we know
+that \(M^{-1} = I^{-1} = I = M\), we arrive at:
+
+\[ \mu_\beta = \left(M + X^TX\right)^{-1}\!\left(X^TX\hat{\beta} + M\tilde{\beta}\right) \]
+
+Having identified the precision matrix and posterior mean by pattern
+matching, the conditional posterior for \(\beta\) is therefore:
+
+\[ \beta \mid \sigma^2, y, X \sim N_{k+1}\!\left(\mu_\beta,\ \sigma^2(M + X^TX)^{-1}\right) \]
+
+To obtain the conditional posterior for \(\sigma^2\), we use the hint
+\([\sigma^2 \mid y, X] = \int_\beta [\beta, \sigma^2 \mid y, X]\,d\beta\)
+and apply the completed square result above to rewrite the
+\(\beta\)-dependent part of the joint posterior exponent as:
+
+\[ \beta^T(M + X^TX)\beta - 2\beta^T(X^TX\hat{\beta} + M\tilde{\beta}) = (\beta - \mu_\beta)^T(M + X^TX)(\beta - \mu_\beta) - \mu_\beta^T(M + X^TX)\mu_\beta \]
+
+Substituting back and splitting the exponential using
+\(\exp\{A + B\} = \exp\{A\}\cdot\exp\{B\}\):
+
+\[ 
+\begin{aligned}
+\pi(\beta, \sigma^2 \mid y, X) \propto (\sigma^2)^{-\left(\frac{n+k+1}{2} + a + 1\right)} \cdot \exp\!\left\{-\frac{1}{2\sigma^2}(\beta - \mu_\beta)^T(M + X^TX)(\beta - \mu_\beta)\right\} \\
+\cdot \exp\!\left\{-\frac{1}{2\sigma^2}\left(y^Ty + \tilde{\beta}^TM\tilde{\beta} + 2b - \mu_\beta^T(M + X^TX)\mu_\beta\right)\right\} 
+\end{aligned}
+\]
+
+Only the first exponential depends on \(\beta\), so integrating out
+\(\beta\):
+
+\[ 
+\begin{aligned}
+\pi(\sigma^2 \mid y, X) \propto (\sigma^2)^{-\left(\frac{n+k+1}{2} + a + 1\right)} \cdot \exp\!\left\{-\frac{1}{2\sigma^2}\left(y^Ty + \tilde{\beta}^TM\tilde{\beta} + 2b - \mu_\beta^T(M + X^TX)\mu_\beta\right)\right\} \\
+\cdot \int_\beta \exp\!\left\{-\frac{1}{2\sigma^2}(\beta - \mu_\beta)^T(M + X^TX)(\beta - \mu_\beta)\right\}d\beta 
+\end{aligned}
+\]
+
+To evaluate the integral we multiply and divide by the normalising
+constant of a
+\(N_{k+1}\!\left(\mu_\beta, \sigma^2(M + X^TX)^{-1}\right)\)
+distribution:
+
+\[ 
+\begin{aligned}
+\int_\beta \exp\!\left\{-\frac{1}{2\sigma^2}(\beta - \mu_\beta)^T(M + X^TX)(\beta - \mu_\beta)\right\}d\beta = (2\pi)^{(k+1)/2}\left|\sigma^2(M + X^TX)^{-1}\right|^{1/2} \\\int_\beta \frac{1}{(2\pi)^{(k+1)/2}\left|\sigma^2(M+X^TX)^{-1}\right|^{1/2}}  \exp\!\left\{-\frac{1}{2\sigma^2}(\beta-\mu_\beta)^T(M+X^TX)(\beta-\mu_\beta)\right\}d\beta 
+\end{aligned}
+\]
+
+Since the integrand is exactly the
+\(N_{k+1}\!\left(\mu_\beta, \sigma^2(M+X^TX)^{-1}\right)\) density the
+integral evaluates to 1, leaving:
+
+\[ \int_\beta \exp\!\left\{-\frac{1}{2\sigma^2}(\beta - \mu_\beta)^T(M + X^TX)(\beta - \mu_\beta)\right\}d\beta = (2\pi)^{(k+1)/2}\left|\sigma^2(M + X^TX)^{-1}\right|^{1/2} \]
+
+Applying the hint \(|aA| = a^k|A|\) to extract the \(\sigma^2\)
+dependence from the determinant:
+
+\[ \left|\sigma^2(M + X^TX)^{-1}\right|^{1/2} = (\sigma^2)^{(k+1)/2} \cdot \left|(M + X^TX)^{-1}\right|^{1/2} \]
+
+All non \(\sigma^2\) terms are absorbed into the proportion so the
+integral contributes a factor of \((\sigma^2)^{(k+1)/2}\). Substituting
+the result of the integral back into the expression for
+\(\pi(\sigma^2 \mid y, X)\):
+
+\[ \pi(\sigma^2 \mid y, X) \propto (\sigma^2)^{-\left(\frac{n+k+1}{2} + a + 1\right)} \cdot \exp\!\left\{-\frac{1}{2\sigma^2}\left(y^Ty + \tilde{\beta}^TM\tilde{\beta} + 2b  - \mu_\beta^T(M + X^TX)\mu_\beta\right)\right\} \cdot (\sigma^2)^{(k+1)/2} 
+\] We now combine all powers of \(\sigma^2\):
+
+\[ -\frac{n+k+1}{2} - (a+1) + \frac{k+1}{2} = -\frac{n}{2} - (a+1) \]
+
+giving:
+
+\[ \pi(\sigma^2 \mid y, X) \propto (\sigma^2)^{-\left(\frac{n}{2} + a + 1\right)} \cdot \exp\!\left\{-\frac{1}{2\sigma^2}\left(y^Ty + \tilde{\beta}^TM\tilde{\beta} + 2b - \mu_\beta^T(M + X^TX)\mu_\beta\right)\right\} \]
+
+Recognizing this as the kernel of an Inverse-Gamma distribution,
+\((\sigma^2)^{-(\alpha+1)}\exp\{-\gamma/\sigma^2\}\), and matching terms
+gives \(\alpha = a + \frac{n}{2}\) and \(\gamma = b + \frac{A_2}{2}\)
+where:
+
+\[ A_2 = y^Ty + \tilde{\beta}^TM\tilde{\beta} - \mu_\beta^T(M + X^TX)\mu_\beta \]
+
+Notice that the 2b was absorbed into the scale parameter \(\gamma\)
+
+Therefore:
+
+\[ \sigma^2 \mid y, X \sim IG\!\left(a + \frac{n}{2},\ b + \frac{A_2}{2}\right) \]
+
+\hypertarget{b}{%
+\subsection{b)}\label{b}}
+
+This question was entirely code, which has been provided in the hand-in.
+
+\hypertarget{c}{%
+\subsection{c)}\label{c}}
+
+\hypertarget{i}{%
+\subsubsection{i)}\label{i}}
+
+\begin{figure}
+
+{\centering \includegraphics{BayesAssignment1_files/figure-pdf/unnamed-chunk-3-1.pdf}
+
+}
+
+\caption{Trace Plots for MCMC Gibbs Sampler}
+
+\end{figure}
+
+\hypertarget{trace-plot-interpretation}{%
+\subsubsection{Trace Plot
+Interpretation:}\label{trace-plot-interpretation}}
+
+From the above trace plots of each regression coefficient, we can see
+that the posterior samples converge. This means the sampled values are
+fluctuating around a stable level, so the samples are likely
+representative of our posterior distribution. This allows us to use
+these samples to estimate confidence intervals, posterior means, and
+density plots in the following questions. In summary posterior summaries
+based on these draws are trustworthy and reasonable.
+
+\hypertarget{ii}{%
+\subsubsection{ii)}\label{ii}}
+
+\includegraphics{BayesAssignment1_files/figure-pdf/unnamed-chunk-4-1.pdf}
+
+\hypertarget{posterior-mean-and-ols-estimate}{%
+\subsubsection{Posterior mean and OLS
+estimate}\label{posterior-mean-and-ols-estimate}}
+
+The OLS estimate and the posterior mean lie close together for every
+single beta coefficient (intercept looks like it further apart but its
+axis is more zoomed in). We can thus say that the vague prior had very
+little influence on the posterior mean as it still lies close to the OLS
+estimate.
+
+\hypertarget{confidence-and-credibility-intervals}{%
+\subsubsection{Confidence and Credibility
+intervals}\label{confidence-and-credibility-intervals}}
+
+A Frequentist confidence interval does not make a probability statement,
+the value is fixed and the interval is random around it. It means that
+if the experiment was repeated many times the interval would contain the
+true value 95\% of the time. A 95\% Bayesian credibility interval makes
+a probability statement: given the observed data we have a 0.95
+probability that the true parameter lies within this interval for the
+posterior.
+
+In the plots the confidence intervals and the credibility intervals lie
+near each other and in some cases even on top of each other. This again
+is a result of the vague prior. When the prior contributes little to the
+posterior the credibility interval approaches the confidence intervals.
+
+\hypertarget{important-variables}{%
+\subsubsection{Important variables}\label{important-variables}}
+
+Using the credibility intervals we can see that weight is the most
+important predictor as it is the furthest from zero. The distribution is
+entirely negative and has a posterior mean of around -4.5 mpg.
+Displacement and horse power are also both negative predictors of mpg
+but to a lesser extent. Horse power's credibility intervals are entirely
+within the negative band thus showing its negative relationship with
+mpg. Displacement's credibility Intervals is mostly negative but on its
+upper end it past 0. This means there is some small posterior
+probability that displacement has a positive effect on mpg, so we cannot
+conclusively say it is a significant negative predictor with 95\%
+certainty. Acceleration's credibility intervals straddles zero showing
+that it is quite uncertain and unpredictable in its relationship to mpg
+with a close to equal posterior probability of a negative or positive
+association.
+
+These findings align with our intuition as we expect heavier vehicles to
+have a lower mpg. Higher horse power engines should burn more fuel
+leading them to be less fuel efficient and thus having a lower mpg. With
+a larger displacement we have a larger engine and we expect this to burn
+more fuel which our model predicts it should most of the time leading to
+a lower mpg. Lastly I would not say that high acceleration leads to a
+fuel hungry car and thus a lower mpg which is reflected in our ambiguous
+results for acceleration.
+
+\hypertarget{d}{%
+\subsection{d)}\label{d}}
+
+\begin{figure}
+
+{\centering \includegraphics{BayesAssignment1_files/figure-pdf/unnamed-chunk-5-1.pdf}
+
+}
+
+\caption{Posterior Density Comparison: Vague vs.~Informative Priors}
+
+\end{figure}
+
+The density plots illustrate the influence of introducing an informative
+prior \(\tilde{\beta}\) designed to reflect that heavier, higher-powered
+vehicles exhibit lower fuel efficiency. As expected, this prior shifted
+the posterior distributions away from the pure data-driven estimates
+given our initial use of the uninformative prior. We observe that the
+posterior means for displacement, horsepower, and acceleration shifted
+leftward, becoming more negative. Consequently, the model now attributes
+a harsher MPG penalty to these specific features. Interestingly, the
+posterior mean for weight became slightly less negative. This is likely
+a compensatory effect due to multicollinearity; as the prior forced
+horsepower displacement and acceleration to absorb more of the negative
+impact on MPG, the weight coefficient was thus adjusted upward to
+balance the overall regression equation. We also note that the
+informative prior plots appear to be both narrower and more peaked
+compared to the uninformative prior plots. This is a direct result of
+the addition of our informative prior information which increases our
+overall precision resulting in a tighter more confident estimate of our
+parameters.
+
+\hypertarget{question-2-a-bayesian-search}{%
+\section{Question 2: A Bayesian
+Search}\label{question-2-a-bayesian-search}}
+
+\hypertarget{a-1}{%
+\subsection{a)}\label{a-1}}
+
+Given the search grid where \(Y_i\) is a binary indicator of the
+fisherman's true presence in cell \(i\), and \(Z_i\) is the binary
+indicator of successful detection, the prior probabilities of occurrence
+are:
+
+\[
+P(Y_i = 1) = \theta_i \qquad P(Y_i = 0) = 1 - \theta_i
+\]
+
+The conditional probability of detection (the likelihood) given the
+fisherman is actually in the cell is:
+
+\[
+P(Z_i = 1 \mid Y_i = 1) = p_i \qquad P(Z_i = 0 \mid Y_i = 1) = 1 - p_i
+\]
+
+If the fisherman is not in cell \(i\), detection is impossible, making a
+failed search a certainty:
+
+\[
+P(Z_i = 0 \mid Y_i = 0) = 1
+\]
+
+By Bayes' theorem, the posterior probability of the fisherman being in
+cell \(i\) given a failed search (\(Z_i = 0\)) is proportional to the
+likelihood and the prior:
+
+\[
+P(Y_i = 1 \mid Z_i = 0) = \frac{P(Z_i = 0 \mid Y_i = 1)\, P(Y_i = 1)}{P(Z_i = 0)}
+\]
+
+To find the marginal probability of a failed search in the denominator,
+\(P(Z_i = 0)\), we apply the law of total probability over the possible
+states of \(Y_i\):
+
+\[
+P(Z_i = 0) = P(Z_i = 0 \mid Y_i = 1)\,P(Y_i = 1) + P(Z_i = 0 \mid Y_i = 0)\,P(Y_i = 0)
+\]
+
+Substituting the known prior and likelihood terms into this expansion:
+
+\[
+P(Z_i = 0) = (1 - p_i)\,\theta_i + (1)(1 - \theta_i)
+\]
+
+Expanding and collecting the \(\theta_i\) terms to simplify the
+denominator:
+
+\[
+P(Z_i = 0) = \theta_i - p_i\theta_i + 1 - \theta_i = 1 - p_i\theta_i
+\]
+
+Substituting the numerator terms and the simplified denominator back
+into Bayes' theorem gives the updating equation for the searched cell
+(equation 2):
+
+\[
+\theta_{i,\text{new}} = \frac{(1 - p_i)\,\theta_i}{1 - p_i\theta_i}
+\]
+
+To obtain the conditional posterior for any unsearched cell \(j\) (where
+\(j \neq i\)), we apply Bayes' theorem again using the same failed
+search evidence from cell \(i\):
+
+\[
+P(Y_j = 1 \mid Z_i = 0) = \frac{P(Z_i = 0 \mid Y_j = 1)\, P(Y_j = 1)}{P(Z_i = 0)}
+\]
+
+The prior for this cell is simply \(P(Y_j = 1) = \theta_j\). For the
+likelihood term, we assume the fisherman can only exist in one cell at a
+time. Therefore, if the fisherman is located in cell \(j\), he cannot be
+in cell \(i\), meaning a search in cell \(i\) will fail with absolute
+certainty:
+
+\[
+P(Z_i = 0 \mid Y_j = 1) = 1
+\]
+
+The denominator \(P(Z_i = 0)\) remains the same as calculated above.
+Substituting these pieces into the formula yields the updating equation
+for all other cells (equation 3)
+
+\[
+\theta_{j,\text{new}} = \frac{\theta_j}{1 - p_i\theta_i}
+\]
+
+\hypertarget{b-1}{%
+\subsection{b)}\label{b-1}}
+
+\hypertarget{i-1}{%
+\subsubsection{i)}\label{i-1}}
+
+\includegraphics{BayesAssignment1_files/figure-pdf/unnamed-chunk-8-1.pdf}
+
+Initial analysis of the location parameter across the measured hours
+shows that earlier periods prioritize searching the middle cells of our
+grid. This is a direct result of using a bivariate normal prior for the
+fisherman's likely coordinates. As time progresses and searches fail,
+the probability in these high-value zones decreases according to
+updating equation (2). Because the total probability must always sum to
+1, these detection failures force the probabilities of the unsearched
+cells to increase via updating equation (3). In our heat maps, this is
+clearly visualized: the strongly held central beliefs deplete over time,
+driving the search progressively outward.
+
+\hypertarget{ii-1}{%
+\subsubsection{ii)}\label{ii-1}}
+
+\includegraphics{BayesAssignment1_files/figure-pdf/unnamed-chunk-9-1.pdf}
+
+From our plot, we note a continuous upward trajectory of the true cell's
+posterior probability (the fisherman's actual location). This is a
+result of our updating equation (3): as the probability of searched
+cells decreases following detection failures, the remaining unsearched
+cells---including the true cell---display a compensatory increase in
+their posterior probability. We also note that this continuous increase
+is not a guarantee; rather, it is the result of the crew not
+experiencing a `near miss' (failing the visibility check while searching
+the true cell). Instead, the simulation only yielded detection failures
+in incorrect cells, allowing the true cell's probability to increase
+steadily until the fisherman was successfully detected on the first
+attempt at that location.
+
+\hypertarget{c-1}{%
+\subsection{c)}\label{c-1}}
+
+\hypertarget{i-2}{%
+\subsubsection{i)}\label{i-2}}
+
+\includegraphics{BayesAssignment1_files/figure-pdf/unnamed-chunk-11-1.pdf}
+
+\begin{longtable}[]{@{}lrrrrr@{}}
+\caption{Summary Statistics over 100 Search Simulations}\tabularnewline
+\toprule\noalign{}
+Strategy & Mean & Median & SD & Min & Max \\
+\midrule\noalign{}
+\endfirsthead
+\toprule\noalign{}
+Strategy & Mean & Median & SD & Min & Max \\
+\midrule\noalign{}
+\endhead
+\bottomrule\noalign{}
+\endlastfoot
+Bayesian Search & 45.59 & 18.5 & 64.69 & 1 & 369 \\
+Random Search & 463.48 & 384.5 & 390.52 & 12 & 2068 \\
+\end{longtable}
+
+\hypertarget{ii-2}{%
+\subsubsection{ii)}\label{ii-2}}
+
+Comparing the two strategies with respect to the box plots and their
+summary statistics, it is clear that the Bayesian search is far superior
+to the random search. We note that the Bayesian method had a
+significantly lower mean and standard deviation; this tells us that it
+is both highly consistent and continuously outperforms the random search
+on average. This shows that the Bayesian model's systematic process of
+updating and evaluating the search space is far better and faster at
+reaching the true location than uniform sampling.
+
+\hypertarget{question-3-a-twist-on-linear-regression}{%
+\section{Question 3: A Twist on Linear
+Regression}\label{question-3-a-twist-on-linear-regression}}
+
+\hypertarget{a-2}{%
+\subsubsection{a)}\label{a-2}}
+
+We aim to derive the conditional posteriors
+\(\pi(\beta \mid \tau_1, \tau_2, X, Y)\),
+\(\pi(\tau_1 \mid \beta, \tau_2, X, Y)\), and
+\(\pi(\tau_2 \mid \tau_1, \beta, X, Y)\).
+
+Given the two-group model, the likelihood is \[
+L(\beta, \tau_1, \tau_2 \mid X, Y)
+\propto \tau_1^{n_1/2} \exp\!\left\{-\frac{\tau_1}{2}(y_1 - X_1\beta)^T(y_1 - X_1\beta)\right\}
+\cdot \tau_2^{n_2/2} \exp\!\left\{-\frac{\tau_2}{2}(y_2 - X_2\beta)^T(y_2 - X_2\beta)\right\},
+\] which we write compactly as \[
+L(\beta, \tau_1, \tau_2 \mid X, Y)
+\propto \tau_1^{n_1/2}\, \tau_2^{n_2/2}
+\exp\!\left\{-\frac{\tau_1}{2} S_1 - \frac{\tau_2}{2} S_2\right\},
+\] where we define \[
+S_1 = (y_1 - X_1\beta)^T(y_1 - X_1\beta), \qquad
+S_2 = (y_2 - X_2\beta)^T(y_2 - X_2\beta).
+\]
+
+The prior distributions and their kernels are \[
+\begin{aligned}
+\beta \sim N(0, T_0) \quad &\Rightarrow \quad p(\beta) \propto \exp\!\left\{-\frac{1}{2}\beta^T T_0^{-1} \beta\right\}, \\
+\tau_1 \sim G(a, b) \quad &\Rightarrow \quad p(\tau_1) \propto \tau_1^{a-1} e^{-b\tau_1}, \\
+\tau_2 \mid \tau_1 \sim G(a, b)\cdot I_{\tau_1 > \tau_2} \quad &\Rightarrow \quad p(\tau_2 \mid \tau_1) \propto \tau_2^{a-1} e^{-b\tau_2} \cdot I_{\tau_1 > \tau_2}.
+\end{aligned}
+\]
+
+The joint posterior is proportional to the likelihood times all priors:
+
+\[\begin{aligned}
+\pi(\beta, \tau_1, \tau_2 \mid X, Y)
+&\propto \tau_1^{n_1/2}\, \tau_2^{n_2/2}
+   \exp\!\left\{-\frac{\tau_1}{2} S_1 - \frac{\tau_2}{2} S_2\right\}
+   \cdot \tau_1^{a-1} e^{-b\tau_1}
+   \cdot \tau_2^{a-1} e^{-b\tau_2}
+   \cdot e^{-\frac{1}{2}\beta^T T_0^{-1}\beta}
+   \cdot I_{\tau_1 > \tau_2} \\[6pt]
+&\propto \tau_1^{n_1/2 + a - 1}\, \tau_2^{n_2/2 + a - 1} \cdot I_{\tau_1 > \tau_2} \\
+&\quad \cdot \exp\!\left\{
+   -\frac{\tau_1}{2} S_1 - \frac{\tau_2}{2} S_2
+   - b\tau_1 - b\tau_2
+   - \frac{1}{2}\beta^T T_0^{-1}\beta
+\right\}.
+\end{aligned}
+\]
+
+Expanding \(S_1\) and \(S_2\):
+
+\[
+\begin{aligned}
+S_1 &= y_1^T y_1 - 2\beta^T X_1^T y_1 + \beta^T X_1^T X_1 \beta, \\
+S_2 &= y_2^T y_2 - 2\beta^T X_2^T y_2 + \beta^T X_2^T X_2 \beta,
+\end{aligned}
+\] the full joint posterior becomes \[
+\begin{aligned}
+\pi(\beta, \tau_1, \tau_2 \mid X, Y)
+&\propto \tau_1^{n_1/2 + a - 1}\, \tau_2^{n_2/2 + a - 1} \cdot I_{\tau_1 > \tau_2} \\
+&\quad \cdot \exp\!\Bigg\{
+   -\frac{1}{2}\Big[
+     \tau_1\!\left(y_1^T y_1 - 2\beta^T X_1^T y_1 + \beta^T X_1^T X_1 \beta\right) \\
+&\qquad\qquad\quad + \tau_2\!\left(y_2^T y_2 - 2\beta^T X_2^T y_2 + \beta^T X_2^T X_2 \beta\right) \\
+&\qquad\qquad\quad + 2b\tau_1 + 2b\tau_2 + \beta^T T_0^{-1}\beta
+   \Big]
+\Bigg\}.
+\end{aligned}
+\]
+
+Collecting all terms involving \(\beta\) in the exponent and dropping
+constants with respect to \(\beta\), we isolate
+
+\[
+-\frac{1}{2}\left[
+   \beta^T\!\left(\tau_1 X_1^T X_1 + \tau_2 X_2^T X_2 + T_0^{-1}\right)\beta
+   - 2\beta^T\!\left(\tau_1 X_1^T y_1 + \tau_2 X_2^T y_2\right)
+\right].
+\] We recognise this as the kernel of a multivariate normal by pattern
+matching to the form
+\(-\frac{1}{2}(\beta - \mu_\beta)^T \Sigma_\beta^{-1} (\beta - \mu_\beta)\).
+Matching the quadratic term \(\beta^T(\cdot)\beta\) against
+\(\beta^T \Sigma_\beta^{-1} \beta\), we identify:
+
+\[
+\Sigma_\beta^{-1} = \tau_1 X_1^T X_1 + \tau_2 X_2^T X_2 + T_0^{-1} \implies 
+\Sigma_\beta = \left(\tau_1 X_1^T X_1 + \tau_2 X_2^T X_2 + T_0^{-1}\right)^{-1}
+\]
+
+Matching the linear term \(-2\beta^T(\cdot)\) uses the fact that in a
+multivariate normal kernel this term must equal
+\(\Sigma_\beta^{-1}\mu_\beta\), giving:
+
+\[
+\left(\tau_1 X_1^T X_1 + \tau_2 X_2^T X_2 + T_0^{-1}\right)\mu_\beta = 
+\tau_1 X_1^T y_1 + \tau_2 X_2^T y_2
+\]
+
+hence isolating \(\mu_\beta\)
+
+\[\mu_\beta = \Sigma_\beta\!\left(\tau_1 X_1^T y_1 + \tau_2 X_2^T y_2\right)\]
+
+and therefore \[
+\pi(\beta \mid \tau_1, \tau_2, X, Y) \sim N(\mu_\beta,\, \Sigma_\beta).
+\]
+
+Turning now to \(\tau_1\), we collect all terms containing \(\tau_1\)
+from the joint posterior: \[
+\pi(\tau_1 \mid \beta, \tau_2, X, Y)
+\propto \tau_1^{n_1/2 + a - 1}
+\exp\!\left\{-\tau_1\!\left(\frac{S_1}{2} + b\right)\right\}
+\cdot I_{\tau_1 > \tau_2}.
+\] Recalling that a \(G(\alpha, \gamma)\) distribution has kernel
+\(\tau^{\alpha - 1} e^{-\gamma \tau}\), we match terms to identify
+\(\alpha = a + n_1/2\) and \(\gamma = b + S_1/2\), giving \[
+\pi(\tau_1 \mid \beta, \tau_2, X, Y)
+\sim G\!\left(a + \frac{n_1}{2},\; b + \frac{S_1}{2}\right) \cdot I_{\tau_1 > \tau_2},
+\] where
+\(S_1 = y_1^T y_1 - 2\beta^T X_1^T y_1 + \beta^T X_1^T X_1 \beta\).
+
+Finally, collecting all terms containing \(\tau_2\) from the joint
+posterior: \[
+\pi(\tau_2 \mid \beta, \tau_1, X, Y)
+\propto \tau_2^{n_2/2 + a - 1}
+\exp\!\left\{-\tau_2\!\left(\frac{S_2}{2} + b\right)\right\}
+\cdot I_{\tau_1 > \tau_2}.
+\] By the same argument, matching against the Gamma kernel with
+\(\alpha = a + n_2/2\) and \(\gamma = b + S_2/2\), we obtain \[
+\pi(\tau_2 \mid \beta, \tau_1, X, Y)
+\sim G\!\left(a + \frac{n_2}{2},\; b + \frac{S_2}{2}\right) \cdot I_{\tau_1 > \tau_2},
+\] where
+\(S_2 = y_2^T y_2 - 2\beta^T X_2^T y_2 + \beta^T X_2^T X_2 \beta\).
+
+\hypertarget{b-2}{%
+\subsubsection{b)}\label{b-2}}
+
+This question was entirely code, which has been provided in the hand-in.
+
+\hypertarget{c-2}{%
+\subsection{c)}\label{c-2}}
+
+\hypertarget{i-3}{%
+\subsubsection{i)}\label{i-3}}
+
+\includegraphics{BayesAssignment1_files/figure-pdf/unnamed-chunk-15-1.pdf}
+
+\includegraphics{BayesAssignment1_files/figure-pdf/unnamed-chunk-15-2.pdf}
+
+\hypertarget{convergence}{%
+\subsubsection{Convergence:}\label{convergence}}
+
+From the above trace plots of our regression coefficients as well as
+\(\tau_1\) and \(\tau_2\), we can see that we reached convergence. This
+follows from Question 1 that due to convergence we can say these samples
+are likely representative of the posterior distribution and can use them
+to find posterior means, credibility intervals, and density plots.
+
+\hypertarget{ii-3}{%
+\subsubsection{ii)}\label{ii-3}}
+
+\includegraphics{BayesAssignment1_files/figure-pdf/unnamed-chunk-16-1.pdf}
+
+\hypertarget{comparing-the-above-samples-to-those-in-question-1}{%
+\subsubsection{Comparing the above samples to those in Question
+1:}\label{comparing-the-above-samples-to-those-in-question-1}}
+
+From the above graphs we can see that the shape of the posterior
+distribution has changed. From our two-variance posterior density we can
+see that samples are centered more tightly around the mean. This could
+be due to the fact that the two-variance model in Question 3 allows the
+outlying observations to have a separate, larger variance, making the
+model more robust to outliers than the standard posterior distribution
+in Question 1.
+
+Commenting on the sample values, for our intercept we can see that the
+mean has shifted to the left of our standard posterior distribution. For
+our coefficients, Displacement and Acceleration's mean has shifted to
+the left, meaning that increased acceleration and displacement reduce
+mpg more than in the standard posterior distribution. However, for
+Weight and Horsepower the mean has shifted to the right, more for Weight
+than Horsepower, meaning that increased Weight and Horsepower reduces
+mpg less than in the standard posterior distribution.
+
+Overall, comparing Question 1 and Question 3 shows that the standard
+one-variance model is more sensitive to outliers, while the two-variance
+model is more robust because it accounts for abnormal variable
+observations separately. This reduces the influence of contaminated
+observations on the posterior estimates and changes both the location
+and spread of the posterior distributions.
+
+
+
+\end{document}

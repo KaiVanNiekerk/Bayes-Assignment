@@ -1027,10 +1027,13 @@ gibbsQ3 <- function(Y, X, samples, n1, burnin){
 }
 
 ans = gibbsQ3(Y.contaminated, X, samples = 50000, n1 = 350, burnin = 5000)
+Q1 = gibbs(Y.contaminated, X, samples = 50000)
 
 beta_q3  = ans$beta
 tau1_q3  = ans$tau1
 tau2_q3  = ans$tau2
+
+beta_Q1 = Q1$beta
 ```
 
 ## c)
@@ -1064,7 +1067,7 @@ par(mar = c(3, 3, 3, 1))
 
 for(j in 1:5){
   
-  d1 = density(beta[, j])
+  d1 = density(beta_Q1[, j])
   d3 = density(beta_q3[, j])
   
   xlim = range(c(d1$x, d3$x))
