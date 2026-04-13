@@ -641,7 +641,7 @@ while(!found){
   c = target[2]
   
   if(true_grid[r, c] == 1){ #the fisherman is in this cell 
-    #still need to check if the visibility is clear enough to spot him 
+    #still need to check if the visibility is clear enough to spot him
     if(rbinom(1, 1, prob = detect_pr[r, c]) == 1){
       
       found = TRUE
@@ -709,7 +709,7 @@ ggplot(track_df, aes(x = Hour, y = Probability)) +
        y = expression("Probability (" * theta * ")"))
 ```
 
-From our plot, we note a continuous upward trajectory of the true cell's posterior probability (the fisherman's actual location). This is a result of our updating equation (3): as the probability of searched cells decreases following detection failures, the remaining unsearched cells—including the true cell—display a compensatory increase in their posterior probability. We also note that this continuous increase is not a guarantee; rather, it is the result of the crew not experiencing a 'near miss' (failing the visibility check while searching the true cell). Instead, the simulation only yielded detection failures in incorrect cells, allowing the true cell's probability to increase steadily until the fisherman was successfully detected on the first attempt at that location.
+From our plot, we note a continuous upward trajectory of the true cell's posterior probability (the fisherman's actual location). This is a result of our updating equation (3): as the probability of searched cells decreases following detection failures, the remaining unsearched cells—including the true cell—display a compensatory increase in their posterior probability. We also note that this continuous increase is not a guarantee; rather, it is the result of the crew not experiencing a 'near miss' (failing the visibility check while searching the true cell). Instead, the simulation only yielded detection failures in incorrect cells, allowing the true cell's probability to increase steadily until the fisherman was successfully detected on the first attempt at that location. In separate attempts in which we specifically altered the detection probability of the true cell, the sudden drops repeatedly occurred, increasing the total hours spent searching and displaying the expected jagged pattern.
 
 ## c)
 
