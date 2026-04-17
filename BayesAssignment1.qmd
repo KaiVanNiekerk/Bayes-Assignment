@@ -62,6 +62,7 @@ url <- "https://archive.ics.uci.edu/ml/machine-learning-databases/auto-mpg/auto-
 #   col.names = c("mpg", "cylinders", "displacement", "horsepower", 
 #                 "weight", "acceleration", "model_year", "origin", "car_name")
 # )
+# Your link stopped wowrking so weve added a local auto to the file that shoudl match the original.
 auto = read.csv("auto.csv")
 
 #Remove rows with missing values
@@ -1108,3 +1109,19 @@ From the above graphs we can see that the shape of the posterior distribution ha
 Commenting on the sample values, for our intercept we can see that the mean has shifted to the left relative to the standard posterior distribution fitted to the contaminated data. For our coefficients, Displacement and Acceleration show posterior means that are shifted to the left, indicating that increases in displacement and acceleration are associated with a stronger reduction in mpg compared to the standard posterior fitted under Question 1. However, for Weight and Horsepower the posterior means have shifted to the right, more noticeably for Weight than for Horsepower. Since these coefficients remain negative, this suggests that increases in weight and horsepower are estimated to reduce mpg less severely under the two‑variance model than under the standard posterior fitted to the anomalous data.
 
 Overall, comparing the re‑fitted Question 1 posterior using contaminated data with the Question 3 two‑variance posterior highlights the increased sensitivity of the standard one‑variance model to outliers. The two‑variance model is more robust because it accounts for abnormal or highly variable observations separately, reducing the influence of contaminated observations on the posterior estimates and leading to changes in both the location and spread of the posterior distributions.
+
+# Plagiarism Declaration
+
+\begin{enumerate}
+    \item I know that plagiarism is a serious form of academic misconduct.
+    \item I have read the document about avoiding plagiarism, am familiar with its contents and have avoided all forms of plagiarism mentioned there.
+    \item Where I have used the words of others, I have indicated this by the use of quotation marks.
+    \item I have referenced all quotations and properly acknowledged ideas borrowed from others.
+    \item I have not and shall not allow others to plagiarise my work.
+    \item I declare that this is my own work.
+    \item I am attaching the summary of the Turnitin match overview (when required to do so).
+\end{enumerate}
+
+\vspace{1.5cm}
+
+\noindent\textbf{Signature:} Joshua Orelowitz, Kai Van nie kerk, Benjamin Franco
